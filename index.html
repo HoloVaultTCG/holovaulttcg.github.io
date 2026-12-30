@@ -684,7 +684,10 @@ if(UI==='en'){
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else trNode(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
 }
 {const b=document.getElementById('uiLang');if(b){b.textContent=UI==='en'?'VI':'EN';b.setAttribute('aria-label',UI==='en'?'Chuyển sang tiếng Việt':'Switch to English');b.lang=UI==='en'?'vi':'en';
-  b.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('lang',UI==='en'?'vi':'en');location.replace(u.toString())})}}
+  b.addEventListener('click',()=>{const n=UI==='en'?'vi':'en',u=new URL(location.href);let ok=false;
+    try{localStorage.setItem('rb_shop_ui',JSON.stringify(n));localStorage.setItem('rb_shop_lang',JSON.stringify(n));ok=JSON.parse(localStorage.getItem('rb_shop_ui'))===n}catch(e){}
+    if(ok){u.searchParams.delete('lang');try{history.replaceState(null,'',u.toString())}catch(e){}location.reload()}
+    else{u.searchParams.set('lang',n);location.replace(u.toString())}})}}
 </script>
 <script>
 {
