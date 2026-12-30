@@ -352,6 +352,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .bag,.seg button{white-space:nowrap}
 .tagsel{max-width:100%}
 .navr{display:flex;gap:10px;align-items:center}
+.navr .lang{padding:0 14px;letter-spacing:.04em}
 .qx .fav{width:auto;height:44px;margin:0;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;display:flex;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}
 .qx .fav[aria-pressed=true]{color:#a3392a;border-color:#a3392a}
 .tagsel{min-height:40px;border-radius:6px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:15px;font-weight:600;max-width:220px;flex:none}
@@ -409,14 +410,14 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   .li .pr span{display:inline}
   .li [data-ctl]{grid-column:3;grid-row:2}
   .li .fav{grid-column:3;grid-row:1;justify-self:end}
-  .navr .favb{padding:0 12px}
+  .navr .favb,.navr .lang{padding:0 12px}
 }
 .deckb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--beige);font-size:14px;font-weight:600}
 .deckb button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;font-weight:800;font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><nav><a class="logo" href="#all"><img src="brand/logo_ngang.png" alt="HoloVault" width="162" height="36"></a><span class="navr"><button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8.2 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.3-1.8 4.5-9.2 9-9.2 9z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag>Giỏ hàng <b data-n>0</b></button></span></nav></div>
+<div class="top"><div class="in"><nav><a class="logo" href="#all"><img src="brand/logo_ngang.png" alt="HoloVault" width="162" height="36"></a><span class="navr"><button type="button" class="bag lang" id="uiLang" data-noi18n>EN</button><button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8.2 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.3-1.8 4.5-9.2 9-9.2 9z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag>Giỏ hàng <b data-n>0</b></button></span></nav></div>
 
 <header class="in hero">
   <div>
@@ -570,6 +571,122 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 </dialog>
 
 <script>
+/* ---- English / Tiếng Việt: the page is written in Vietnamese; in English mode every visible string is translated on the fly ---- */
+var UI=(()=>{let v=null;try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='vi'){v=q;localStorage.setItem('rb_shop_ui',JSON.stringify(q));localStorage.setItem('rb_shop_lang',JSON.stringify(q))}else v=JSON.parse(localStorage.getItem('rb_shop_ui')||'null')}catch(e){}return v==='en'?'en':'vi'})();
+var EN_X={
+'Giỏ hàng':'Cart','Giỏ':'Cart','Xem tất cả thẻ':'Browse all cards','Dán decklist':'Paste a decklist','Bán thẻ cho shop':'Sell cards to us',
+'Theo mã':'By code','Giá cao trước':'Price: high to low','Giá thấp trước':'Price: low to high','Tên A–Z':'Name A–Z','Mới về trước':'Newest first',
+'Đang được săn':'Most wanted','Giảm giá nhiều':'Biggest discount','Còn nhiều nhất':'Most in stock','Đáng chú ý':'Highlights','Combo tiết kiệm':'Value bundles',
+'Đang giảm giá':'On sale','Theo tướng':'By champion','Bấm một tướng để xem các lá của tướng đó':'Tap a champion to see their cards','Mới về':'New arrivals',
+'Vừa bán':'Just sold','Tất cả thẻ':'All cards','Đang tải danh sách thẻ…':'Loading cards…','Lưới':'Grid','Danh sách':'List','Bộ lọc':'Filters',
+'Tướng / khu vực: tất cả':'Champion / region: all','Tất cả':'All','Chỉ lá còn hàng':'In stock only','Lá combo tự chọn':'Pick-your-own combo cards',
+'Bạn vừa xem':'Recently viewed','Giá tham khảo theo TCGplayer Market quy đổi VNĐ. Shop xác nhận lại khi nhận đơn.':'Prices follow TCGplayer Market, converted to VND. We confirm when we receive your order.',
+'Bạn có thẻ muốn bán? Shop thu mua thẻ Riftbound':'Have cards to sell? We buy Riftbound cards','Xem giỏ hàng':'View cart','Gửi giỏ này cho bạn bè':'Send this cart to a friend',
+'Xoá hết giỏ':'Empty cart','Bấm lần nữa để xoá hết':'Tap again to empty the cart','Có sẵn decklist?':'Have a decklist?','Phân tích lá trong giỏ':'Cart breakdown',
+'Đơn bạn đã gửi trên máy này':'Orders sent from this device','Hỏi hàng':'Request stock','Tên của bạn':'Your name','Điện thoại / Zalo / Facebook':'Phone / Zalo / Facebook',
+'Ghi chú':'Note','Xem nội dung đơn sẽ gửi':'Preview the order message','Nếu nút sao chép không chạy: bấm vào ô trên, chọn tất cả rồi sao chép.':'If the copy button does not work: tap the box above, select all and copy.',
+'Sao chép đơn hàng':'Copy order','Mở tin nhắn với shop':'Message the shop',
+'Sao chép rồi dán vào tin nhắn gửi shop. Shop sẽ báo lại tồn kho và tổng tiền.':'Copy it and paste it into a message to the shop. We will confirm stock and the total.',
+'Sao chép rồi dán vào tin nhắn gửi shop.':'Copy it and paste it into a message to the shop.',
+'Mỗi dòng một lá, ví dụ “3 Jinx, Demolitionist” hoặc “Called Shot x2”. Lá còn hàng được cho vào giỏ, lá còn thiếu cho vào phần hỏi hàng.':'One card per line, e.g. “3 Jinx, Demolitionist” or “Called Shot x2”. Cards in stock go into your cart; missing ones go to stock requests.',
+'Chọn bản':'Version','Rẻ nhất':'Cheapest','Ưu tiên Foil':'Prefer Foil','Ưu tiên Normal':'Prefer Normal','Kiểm tra kho':'Check stock',
+'Dán danh sách thẻ bạn muốn bán, mỗi dòng một lá, ví dụ “2 Jinx, Demolitionist foil” hoặc “OGN-030 x3”. Trang báo giá thu dự kiến, bạn gửi danh sách cho shop để chốt.':'Paste the cards you want to sell, one per line, e.g. “2 Jinx, Demolitionist foil” or “OGN-030 x3”. You get an estimated buy price; send the list to the shop to confirm.',
+'Bản mặc định':'Default version','Báo giá thu':'Get a quote','Shop đang cần':'We need these',', thu giá cao hơn. Bấm để thêm vào danh sách:':', paying more. Tap to add to your list:',
+'Yêu thích':'Favourites','Thêm các lá còn hàng vào giỏ':'Add in-stock cards to cart','Hỏi hàng các lá đang hết':'Request the sold-out cards','Danh sách lưu trên trình duyệt này.':'Saved in this browser.',
+'Tự chọn':'Pick','Chọn lá':'Pick cards','Ví dụ một túi đóng hôm nay':'Example bag packed today',
+'Shop chọn lá từ danh sách trên, ưu tiên lá đang tồn nhiều. Lá cụ thể trong túi có thể khác ví dụ.':'We pick from the list above, favouring cards we have plenty of. Your bag may differ from the example.',
+'Tạm hết':'Sold out','Còn nhiều':'Plenty left','Còn nhiều túi':'Plenty of bags left','Chưa có ảnh':'No image yet','Có khách giữ':'On hold','Hết hàng':'Sold out','Đã thích':'Saved','Có hàng lại':'Back in stock',
+'Bỏ':'Remove','Chưa có lá yêu thích':'No favourites yet','Bấm hình trái tim ở lá bạn muốn lưu lại.':'Tap the heart on any card to save it.',
+'Các lá còn hàng đã ở trong giỏ':'In-stock cards are already in your cart','Không tìm thấy thẻ nào':'No cards found','Thử tên khác hoặc bỏ bớt bộ lọc.':'Try another name or remove some filters.',
+'Có phải bạn muốn tìm:':'Did you mean:','Xoá tất cả':'Clear all','Sao chép link':'Copy link','Còn hàng':'In stock','Giỏ hàng đang trống':'Your cart is empty',
+'Bấm dấu + ở các lá bạn muốn mua.':'Tap + on the cards you want.','Xem combo tiết kiệm':'See value bundles','Lá đang được săn':'Most wanted cards',
+'Giá đã thay đổi từ lúc bạn thêm vào giỏ:':'Prices changed since you added these:','Các lá trong giỏ này đã hết hàng.':'The cards in this cart are sold out.',
+'Bỏ qua':'Dismiss','Khác':'Other','Loại lá':'Card types','Thêm lại vào giỏ':'Add to cart again','Xem lá được chọn':'See eligible cards',
+'Tạm tính':'Subtotal','Tiền hàng':'Items','Phí ship':'Shipping','Chỉ số':'Stats','Độ hiếm':'Rarity','Loại':'Type','Tiếng Việt':'Vietnamese',
+'Sao chép link lá này':'Copy link to this card','Giá ổn định':'Stable price','Hôm nay':'Today','Các bản khác':'Other versions','Không có lá nào khớp':'No matching cards',
+'Đủ':'Complete','Thiếu':'Short','Có':'Have','Đủ cả bộ':'Full deck available','Thêm lá còn thiếu vào phần hỏi hàng':'Add missing cards to stock requests',
+'Gửi phần thiếu vào hỏi hàng':'Send missing cards to stock requests','Giá thu dự kiến':'Estimated buy price','Sao chép danh sách bán':'Copy sell list',
+'Tướng':'Champions','Khu vực':'Regions','Đặc điểm khác':'Other traits','Mọi độ hiếm':'All rarities','Mọi set':'All sets','Mọi domain':'All domains',
+'Mọi giá':'All prices','Mọi loại':'All types','Mọi chi phí':'All costs','Chi phí':'Cost','Không tải được danh sách thẻ. Bạn thử tải lại trang.':'Could not load the cards. Please reload the page.',
+'Combo tự chọn':'Pick-your-own combo','Shop đủ hàng, tạm không thu':'Fully stocked, not buying now','Giá tham khảo':'Reference price','Không tìm thấy lá này':'Card not found',
+'Tìm thẻ':'Search cards','Tìm tên, mã hoặc nội dung lá':'Search name, code or card text','Tìm và sắp xếp thẻ':'Search and sort cards','Sắp xếp':'Sort','Kiểu xem':'View',
+'Khoảng giá':'Price range','Loại thẻ':'Card type','Chi phí năng lượng':'Energy cost','Gợi ý':'Suggestions','Tướng hoặc khu vực':'Champion or region',
+'Danh sách thẻ muốn bán':'Cards to sell','Giao hàng, lấy trực tiếp, đổi bản khác nếu hết…':'Delivery, pickup, swap version if sold out…',
+'Link danh sách đang lọc':'Link to this filtered list','Link lá này':'Link to this card','Lá sau':'Next card','Lá trước':'Previous card','Lên đầu trang':'Back to top',
+'Ngôn ngữ nội dung lá':'Card text language','Nội dung gửi shop':'Message to the shop','Nội dung đơn hàng':'Order message','Phóng to ảnh':'Zoom image',
+'Trang trước':'Previous page','Trang sau':'Next page','Trang':'Pages','Mới':'New','Đóng':'Close','Lá đang hết':'Sold-out cards',
+'Bị cấm trong Standard và 2v2':'Banned in Standard and 2v2','Bị cấm trong 2v2':'Banned in 2v2',
+'Đã sao chép link danh sách đang lọc':'Link to this filtered list copied','Đã sao chép link giỏ hàng, gửi cho bạn bè nhé':'Cart link copied, send it to a friend',
+'Đã sao chép link, gửi cho bạn bè hoặc shop nhé':'Link copied, send it to a friend or the shop','Đã sao chép. Dán vào tin nhắn gửi shop là xong.':'Copied. Paste it into a message to the shop and you are done.',
+'Đã xoá hết giỏ hàng':'Cart emptied','Chọn thêm':'Add','Đã đủ':'You have enough','Mua thêm':'Buy','Đơn của bạn được freeship.':'Your order ships free.',
+'ĐƠN HÀNG HOLOVAULT':'HOLOVAULT ORDER','HỎI HÀNG HOLOVAULT':'HOLOVAULT STOCK REQUEST','Hỏi hàng (đang hết / còn thiếu):':'Stock requests (sold out / short):',
+'BÁN THẺ CHO HOLOVAULT':'SELLING TO HOLOVAULT','Sao chép tin hỏi hàng':'Copy stock request','Shop đủ hàng, tạm không thu':'Fully stocked, not buying now','shop đủ hàng, tạm không thu':'fully stocked, not buying now',
+'Giá thấp, không thu lẻ':'Too cheap to buy singly','giá thấp, không thu lẻ':'too cheap to buy singly',
+'lá':'cards','thẻ':'cards','mã':'items','năng lượng':'energy','và':'and','bất kỳ':'any','tiết kiệm':'save','Còn':'Left','túi':'bags','hết hàng':'sold out','Thêm':'Add','vào giỏ':'to cart','Thêm vào giỏ':'Add to cart','Để shop liên hệ':'So the shop can reach you','Ảnh lớn':'Large image'
+};
+var EN_R=[
+[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],[/^Đủ cả bộ/,'Full deck available'],[/^Combo tự chọn \((\d+) x (\d+) lá\)$/,'Pick-your-own combo ($1 x $2 cards)'],[/^Đã đủ (\d+) Combo tự chọn: (\d+) lá chỉ ([\d.,]+ đ), tiết kiệm ([\d.,]+ đ)\.$/,'You have $1 pick-your-own combo: $2 cards for only $3, saving $4.'],[/^Đã thêm (.+) vào danh sách hỏi hàng$/,'Added $1 to stock requests'],[/hỏi (\d+) lá/g,'$1 requested'],[/Còn thiếu (\d+) lá/g,'Missing $1 cards'],
+[/Giá thu tính theo giá bán tại shop và lượng shop đang có: lá shop đang cần (\d+)%, shop còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, từ (\d+) bản tạm không thu\. Làm tròn xuống tới ([\d.,]+)đ, áp dụng cho thẻ Near Mint; lá có giá thu dưới ([\d.,]+ đ) không thu lẻ\. Giá chốt sau khi shop xem thẻ\./,'Buy prices depend on our sell price and how many copies we hold: cards we need $1%, $2–$3 copies $4%, $5–$6 copies $7%, $8–$9 copies $10%, from $11 copies we are not buying for now. Rounded down to $12đ, for Near Mint cards; cards with a buy price under $13 are not bought singly. Final price after we inspect the cards.'],
+[/^Khách: \(chưa điền tên\)$/,'Name: (not filled in)'],[/^Khách: /,'Name: '],[/^Liên hệ: \(chưa điền\)$/,'Contact: (not filled in)'],[/^Liên hệ: /,'Contact: '],[/^Ghi chú: /,'Note: '],
+[/^Giá thu dự kiến: /,'Estimated buy price: '],[/\(Theo bảng giá ngày ([\d-]+), thẻ Near Mint\. Shop xem thẻ và xác nhận lại\.\)/,'(Prices as of $1, Near Mint cards. The shop will inspect and confirm.)'],
+[/ · shop đủ hàng, tạm không thu/g,' · fully stocked, not buying now'],[/ · giá thấp, không thu lẻ/g,' · too cheap to buy singly'],
+[/^Tạm tính: /,'Subtotal: '],[/^Tiền hàng: /,'Items: '],[/^Tổng: /,'Total: '],
+[/\(Giá theo bảng ngày ([\d-]+), shop xác nhận lại tồn kho\)/,'(Prices as of $1, the shop will confirm stock)'],
+[/^Combo tự chọn: (\d+) x (\d+) lá = (.+) \(giảm (.+)\)$/,'Pick-your-own combo: $1 x $2 cards = $3 (save $4)'],
+[/(\d[\d.,]*) random playset \((\d+) (\w+) \+ (\d+) (\w+)\), tối đa (\d+) lá\/combo/g,'$1 random playsets ($2 $3 + $4 $5), up to $6 cards per combo'],
+[/(\d[\d.,]*) random playset, mỗi lá tối đa (\d+) bản, tối đa (\d+) lá\/combo/g,'$1 random playsets, up to $2 copies of each card, up to $3 cards per combo'],
+[/(\d+) lá foil khác nhau, lấy ngẫu nhiên từ kho/g,'$1 different foil cards, picked at random from stock'],
+[/(\d+) lá Normal khác nhau, lấy ngẫu nhiên từ kho/g,'$1 different Normal cards, picked at random from stock'],
+[/(\d+) random cards/g,'$1 random cards'],
+[/Túi (\d+) lá foil ngẫu nhiên/g,'Bag of $1 random foils'],[/Túi (\d+) lá Normal ngẫu nhiên/g,'Bag of $1 random Normals'],
+[/Combo (\d) domain/g,'$1-domain combo'],
+[/Combo · tự chọn (\d+) lá/g,'Combo · pick $1 cards'],[/Combo tự chọn (\d+) lá/g,'Pick-your-own combo · $1 cards'],
+[/Tự chọn (\d+) lá (\S+) ([\d.,]+ đ) bất kỳ/g,'Pick any $1 $2 cards at $3'],[/Lá combo tự chọn \(đã chọn (\d+)\)/g,'Pick-your-own combo cards ($1 picked)'],
+[/\((\d+) lá chỉ ([\d.,]+ đ)\)/g,'($1 cards for only $2)'],[/ đ để được (\d+)/g,' đ cards to get $1'],[/^Mỗi (\d+) lá$/,'Per $1 cards'],
+[/(\d+) playset\b/g,'$1 playsets'],[/(\d+) lá foil/g,'$1 foils'],[/(\d+) lá normal/gi,'$1 normals'],
+[/Các lá có thể có trong túi \((\d+) mã\)/g,'Cards that can be in the bag ($1)'],[/và (\d+) mã khác/g,'and $1 more'],
+[/Lấy đủ (\d+) lá/g,'Get $1 copies'],[/tiết kiệm ([\d.,]+ đ)/g,'save $1'],
+[/(\d[\d.,]*) mã còn hàng vào giỏ/g,'$1 in-stock items to cart'],[/(\d[\d.,]*) lá còn hàng vào giỏ/g,'$1 in-stock cards to cart'],
+[/(\d[\d.,]*) mã còn hàng/g,'$1 in stock'],[/(\d[\d.,]*) mã hết hàng/g,'$1 sold out'],[/(\d[\d.,]*) lá khớp nội dung/g,'$1 cards match the text'],
+[/giá cập nhật (\d+)\/(\d+)/g,'prices updated $1/$2'],
+[/^Còn (\d+) túi$/,'$1 bags left'],[/^Còn (\d+) lá$/,'$1 left'],[/^Còn (\d+)$/,'$1 left'],[/ · còn (\d+)/g,' · $1 left'],[/ · hết hàng/g,' · sold out'],
+[/vừa bán (\d+) lá/g,'$1 just sold'],[/ · vừa bán/g,' · just sold'],
+[/^Thêm (.+) vào giỏ$/,'Add $1 to cart'],[/^Bỏ yêu thích (.+)$/,'Unfavourite $1'],[/^Yêu thích (.+)$/,'Favourite $1'],[/^Xem chi tiết (.+)$/,'Details: $1'],
+[/^Bỏ lọc (.+)$/,(m,x)=>'Remove filter: '+(EN_X[x]||x)],[/^Bớt (\d+)$/,'Remove $1'],[/^Thêm (\d+)$/,'Add $1'],
+[/^Đã thêm (\d+) mã vào giỏ$/,'Added $1 items to cart'],[/^Đã thêm (.+) vào giỏ$/,'Added $1 to cart'],[/^Đã thêm (.+) vào Yêu thích$/,'Added $1 to favourites'],
+[/^(\d+) lá yêu thích vừa giảm giá hoặc có hàng lại$/,'$1 favourite card(s) dropped in price or came back in stock'],
+[/^Giá (\d+) lá trong giỏ đã thay đổi, mở giỏ để xem$/,'Prices changed for $1 card(s) in your cart, open it to see'],
+[/Giảm từ ([\d.,]+ đ)/g,'Down from $1'],[/^Cùng tướng (.+)$/,'More $1 cards'],[/^Xem tất cả lá (.+)$/,'See all $1 cards'],
+[/Bạn được gửi một giỏ hàng \((\d+) lá\)/g,'Someone sent you a cart ($1 cards)'],[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],
+[/Đường năng lượng · trung bình ([\d.,]+)/g,'Energy curve · average $1'],[/^Có (\d+)\/(\d+) lá/,'In stock $1/$2 cards'],[/(\d+) dòng không nhận ra/g,'$1 lines not recognised'],
+[/^Có: /,'In stock: '],[/Giá thu dự kiến ([\d.,]+ đ)/g,'Estimated buy price $1'],[/(\d+) lá shop không thu/g,'$1 we are not buying'],
+[/(\d+) mã không đủ hàng/g,'$1 items short on stock'],[/(\d+) mã đã hết hoặc không đủ/g,'$1 items sold out or short'],[/ đ\/lá/g,' đ each'],
+[/^Hỏi hàng (\d+) lá đang hết$/,'Request $1 sold-out cards'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],
+[/^Giá (\d+) ngày qua$/,'Price, last $1 days'],[/^Giá (\d+) ngày qua · /,'Price, last $1 days · '],[/trong (\d+) ngày qua\./g,'over the last $1 days.'],[/ (\d+) ngày qua/g,' last $1 days'],
+[/thấp nhất ([\d.,]+ đ), cao nhất ([\d.,]+ đ)/g,'low $1, high $2'],[/^Hôm nay /,'Today '],[/không đổi/g,'unchanged'],
+[/Biểu đồ giá từ ([\d.,]+ đ) đến ([\d.,]+ đ)/g,'Price chart from $1 to $2'],[/giảm (\d+)%/g,'down $1%'],[/tăng (\d+)%/g,'up $1%'],
+[/^Đến (\d+)k$/,'Up to $1k'],[/^Trên (\d+)k$/,'Over $1k'],[/(\d[\d.,]*) năng lượng/g,'$1 energy'],
+[/^Hỏi thêm/,'Ask for'],[/, hỏi thêm/g,', ask for'],[/Lấy lá này/g,'Get this card'],
+[/(\d[\d.,]*) thẻ/g,'$1 cards'],[/(\d[\d.,]*) lá/g,'$1 cards'],[/(\d[\d.,]*) mã/g,'$1 items'],[/(\d+) túi/g,'$1 bags'],[/ lá\)/g,' cards)']
+];
+var VI_CH=/[\u00C0-\u010F\u0112-\u1EF9]|Combo \d domain/,TR_DONE=new Set();
+function tr(s){if(UI!=='en'||!s||TR_DONE.has(s)||!VI_CH.test(s))return s;const k=s.trim();let o=EN_X[k];if(o===undefined){o=k;for(const [re,rp] of EN_R){o=o.replace(re,rp);if(!VI_CH.test(o))break}}
+  if(o===k)return s;const r=s.replace(k,()=>o);TR_DONE.add(r);return r}
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('script,style,textarea,#ctext,[data-noi18n]'))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||n.closest('script,style,#ctext,[data-noi18n]'))return;
+  for(const a of ['placeholder','aria-label','title']){const v=n.getAttribute(a);if(v){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}
+  for(const c of n.childNodes)trNode(c);
+}
+if(UI==='en'){
+  document.documentElement.lang='en';
+  trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else trNode(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+}
+{const b=document.getElementById('uiLang');if(b){b.textContent=UI==='en'?'VI':'EN';b.setAttribute('aria-label',UI==='en'?'Chuyển sang tiếng Việt':'Switch to English');b.lang=UI==='en'?'vi':'en';
+  b.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('lang',UI==='en'?'vi':'en');location.replace(u.toString())})}}
+</script>
+<script>
 {
 const BUY_RATE=0.5;  // giá thu thường = 50% giá bán (lá shop còn 0-2 bản)
 const BUY_NEED=0.65; // lá shop đang cần (want.json: bán chạy mà sắp hết)
@@ -581,7 +698,7 @@ const SHOP_CONTACT=''; // https://zalo.me/... hoặc https://m.me/... ; để tr
 const SHOP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://holovaulttcg.github.io/'; // link chia sẻ từng lá
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const vnd=x=>Math.round(x).toLocaleString('vi-VN')+' đ';
+const vnd=x=>Math.round(x).toLocaleString(UI==='en'?'en-US':'vi-VN')+' đ';
 const RAR=['Common','Uncommon','Rare','Epic','Showcase','Promo'];
 const DOM=[['Fury','#c8432f'],['Calm','#3f8f5a'],['Mind','#2f6db5'],['Body','#d98a2b'],['Chaos','#7b4fa6'],['Order','#c9a232']];
 const pic=r=>r.img?`img/${r.sku.split('-')[0]}.jpg`:'';
@@ -721,7 +838,7 @@ function filter(){
   $('list').innerHTML=view.length?'<div class="grid" id="grid"></div>':`<div class="empty"><b>Không tìm thấy thẻ nào</b>Thử tên khác hoặc bỏ bớt bộ lọc.${(()=>{const d=q?didYou(q):[];return d.length?`<div class="dym"><span>Có phải bạn muốn tìm:</span>${d.map(n=>`<button type="button" data-dym="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''})()}</div>`;
   const inn=view.filter(r=>r.qty>0).length,out=view.length-inn;
   const tx=q?view.filter(r=>nm(r)).length:0;
-  $('cnt').textContent=`${inn.toLocaleString('vi-VN')} mã còn hàng${out?` · ${out.toLocaleString('vi-VN')} mã hết hàng`:''}${tx?` · ${tx.toLocaleString('vi-VN')} lá khớp nội dung`:''}${UPD}`;
+  $('cnt').textContent=`${inn.toLocaleString(UI==='en'?'en-US':'vi-VN')} mã còn hàng${out?` · ${out.toLocaleString(UI==='en'?'en-US':'vi-VN')} mã hết hàng`:''}${tx?` · ${tx.toLocaleString(UI==='en'?'en-US':'vi-VN')} lá khớp nội dung`:''}${UPD}`;
   draw();
 }
 const FL={set:'Set',rar:'',fin:'',dom:'',pr:'',typ:'',cost:'Chi phí',tag:''};
@@ -776,7 +893,7 @@ function orderText(){
   return [it.length?'ĐƠN HÀNG HOLOVAULT':'HỎI HÀNG HOLOVAULT',`Khách: ${$('cName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('cContact').value.trim()||'(chưa điền)'}`,...(it.length&&CFG.ship?[`Nhận hàng: ${DL==='pickup'?'Lấy trực tiếp tại shop':'Giao hàng'}`]:[]),...(note?[`Ghi chú: ${note}`]:[]),
     ...(it.length?['',...L,'',...(disc?[`Tạm tính: ${vnd(gross)}`,`${pk.name}: ${g} x ${pk.n} lá = ${vnd(g*pk.price)} (giảm ${vnd(disc)})`]:[]),...(CFG.ship||disc?[`Tiền hàng: ${vnd(v)}`]:[]),...(CFG.ship?[`Phí ship: ${shipL}`]:[]),`Tổng: ${n} thẻ · ${vnd(pay)}`]:[]),
     ...(A.length?['','Hỏi hàng (đang hết / còn thiếu):',...A.map(s=>{const r=BY[s];return `? ${more[s]?more[s]+' x ':''}${r.name} · ${r.code} · ${r.finish} [${s}]`})]:[]),
-    `(Giá theo bảng ngày ${updated.slice(0,10)}, shop xác nhận lại tồn kho)`].join('\n');
+    `(Giá theo bảng ngày ${updated.slice(0,10)}, shop xác nhận lại tồn kho)`].map(tr).join('\n');
 }
 const tag=r=>r.ban?`<span class="ban" title="${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}">${r.ban==='std'?'Banned':'Banned 2v2'}</span>`:'';
 const th=r=>`<span class="th">${art(r)}</span>`;
@@ -879,7 +996,7 @@ function suggest(){
   sugL=m.slice(0,6);sugI=-1;
   if(!m.length){$('sug').innerHTML='<li class="more2" aria-disabled="true">Không có lá nào khớp</li>'}
   else if(!rows.some(r=>nmHit(r,q,qt))&&!m.some(r=>r.tn.includes(q))){$('sug').innerHTML='<li class="more2" aria-disabled="true">Có phải bạn muốn tìm:</li>'+sugL.map((r,i)=>`<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.code)} · ${esc(r.finish)} · ${r.qty?`còn ${r.qty}`:'hết hàng'}</small><em>${vnd(r.price)}</em></li>`).join('')}
-  else $('sug').innerHTML=sugL.map((r,i)=>`<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.code)} · ${esc(r.finish)} · ${r.qty?`còn ${r.qty}`:'hết hàng'}</small><em>${vnd(r.price)}</em></li>`).join('')+(m.length>6?`<li class="more2" data-sg="all">Xem tất cả ${m.length.toLocaleString('vi-VN')} kết quả</li>`:'');
+  else $('sug').innerHTML=sugL.map((r,i)=>`<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.code)} · ${esc(r.finish)} · ${r.qty?`còn ${r.qty}`:'hết hàng'}</small><em>${vnd(r.price)}</em></li>`).join('')+(m.length>6?`<li class="more2" data-sg="all">Xem tất cả ${m.length.toLocaleString(UI==='en'?'en-US':'vi-VN')} kết quả</li>`:'');
   $('sug').hidden=false;$('q').setAttribute('aria-expanded','true');$('q').removeAttribute('aria-activedescendant');
 }
 function closeSug(){$('sug').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant');sugI=-1}
@@ -936,7 +1053,7 @@ function runDeck(){
     return `<li>${st}<b>${l.q} × ${esc(l.name)}</b><em>${l.take.length?vnd(l.take.reduce((a,[r,t])=>a+r.price*t,0)):''}</em>${d?`<small>Có: ${d}</small>`:''}</li>`;
   };
   const miss=need-got;
-  $('dRes').innerHTML=`<p class="dsum">Có ${got}/${need} lá${got?` · ${vnd(val)}`:''}<span>${miss?`Còn thiếu ${miss} lá`:need?'Đủ cả bộ':''}${bad.length?`${miss?' · ':''}${bad.length} dòng không nhận ra`:''}</span></p>
+  $('dRes').innerHTML=`<p class="dsum">Có ${got}/${need} lá${got?` · ${vnd(val)}`:''}<span>${miss?`Còn thiếu ${miss} lá`:need?'Đủ cả bộ':''}${bad.length?`${miss||need?' · ':''}${bad.length} dòng không nhận ra`:''}</span></p>
   <ul class="dl">${lines.map(row).join('')}${bad.map(x=>`<li><span class="st no">?</span><b>${esc(x.miss)}</b><em></em><small>Không tìm thấy lá này${x.sug&&x.sug.length?`. Có phải: ${x.sug.map(esc).join(' / ')}?`:''}</small></li>`).join('')}</ul>
   ${need?`<div class="dfo"><label class="chk"><input type="checkbox" id="dAsk"${miss?' checked':' disabled'}> Thêm lá còn thiếu vào phần hỏi hàng</label><button type="button" class="btn" id="dAdd"${got||miss?'':' disabled'}>${got?`Thêm ${got} lá vào giỏ`:'Gửi phần thiếu vào hỏi hàng'}</button></div>`:''}`;
 }
@@ -997,7 +1114,7 @@ function drawWant(){
 function sellText(){
   const L=sellPlan.map(l=>{const o=offer(l.r);return `${l.q} x ${l.r.name} · ${l.r.code} · ${l.r.finish} · ${o?vnd(o)+(l.q>1?' = '+vnd(o*l.q):''):whyNo(l.r).toLowerCase()} [${l.r.sku}]`});
   const tot=sellPlan.reduce((a,l)=>a+offer(l.r)*l.q,0);
-  return ['BÁN THẺ CHO HOLOVAULT',`Khách: ${$('sName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('sContact').value.trim()||'(chưa điền)'}`,'',...L,'',`Giá thu dự kiến: ${vnd(tot)}`,`(Theo bảng giá ngày ${updated.slice(0,10)}, thẻ Near Mint. Shop xem thẻ và xác nhận lại.)`].join('\n');
+  return ['BÁN THẺ CHO HOLOVAULT',`Khách: ${$('sName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('sContact').value.trim()||'(chưa điền)'}`,'',...L,'',`Giá thu dự kiến: ${vnd(tot)}`,`(Theo bảng giá ngày ${updated.slice(0,10)}, thẻ Near Mint. Shop xem thẻ và xác nhận lại.)`].map(tr).join('\n');
 }
 function open(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute('open','')}badge()}
 function shut(id){const d=$(id);d.close?d.close():d.removeAttribute('open');badge()}
