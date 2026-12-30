@@ -298,6 +298,13 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .st.need{background:#a8322a;color:#fff}
 .wantl{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .wantl button{min-height:36px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font-size:13px;font-weight:700;color:var(--navy)}
+.cmb{position:relative;display:block;aspect-ratio:5/7}
+.cmb>*{position:absolute;width:72%;top:4%;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);overflow:hidden}
+.cmb>*:nth-child(1){left:0;transform:rotate(-8deg)}.cmb>*:nth-child(2){left:14%;z-index:1}.cmb>*:nth-child(3){left:28%;transform:rotate(8deg);z-index:2}
+.cmb img,.cmb .spr{width:100%;display:block;aspect-ratio:5/7}
+.th .cmb>*{width:80%}
+.combo .pic{cursor:default}
+.combo .meta small{display:block;color:var(--slate);font-weight:600}
 .set3{width:100%;min-height:48px;margin-bottom:10px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:15px}
 .set3:hover{background:var(--beige)}
 .lang{display:inline-flex;margin:0 0 8px}
@@ -345,6 +352,11 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   <section id="feat" hidden>
     <div class="sh"><h2>Đáng chú ý</h2></div>
     <div class="strip" id="strip"></div>
+  </section>
+
+  <section id="comboS" hidden>
+    <div class="sh"><h2>Combo tiết kiệm</h2></div>
+    <div class="strip" id="comboL"></div>
   </section>
 
   <section id="saleS" hidden>
@@ -469,9 +481,14 @@ const vnd=x=>Math.round(x).toLocaleString('vi-VN')+' đ';
 const RAR=['Common','Uncommon','Rare','Epic','Showcase','Promo'];
 const DOM=[['Fury','#c8432f'],['Calm','#3f8f5a'],['Mind','#2f6db5'],['Body','#d98a2b'],['Chaos','#7b4fa6'],['Order','#c9a232']];
 const pic=r=>r.img?`img/${r.sku.split('-')[0]}.jpg`:'';
+function comboCard(r){
+  const out=r.qty<=0;
+  return `<article class="card combo${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><div class="pic">${art(r)}<span class="saleb">-${Math.round((1-r.price/r.was)*100)}%</span></div><div class="meta"><small>Combo · ${esc(r.finish)}</small><b>${esc(r.name)}</b><small>${esc(r.desc)}</small></div><div class="buy"><strong>${priceH(r)}<span>${out?'Tạm hết':r.qty>=30?'Còn nhiều':`Còn ${r.qty} túi`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
+}
 const priceH=r=>r.was?`<s class="was">${vnd(r.was)}</s>${vnd(r.price)}`:vnd(r.price);
 const saleB=r=>r.was&&r.qty>0?`<span class="saleb">-${Math.round((1-r.price/r.was)*100)}%</span>`:'';
 function art(r,alt=''){
+  if(r.combo)return `<span class="cmb" role="img" aria-label="${esc(r.name)}">${r.sample.map(s=>BY[s]?`<span>${art(BY[s])}</span>`:'').join('')}</span>`;
   if(r.img)return `<img src="${pic(r)}" alt="${esc(alt)}" loading="lazy" width="300" height="420">`;
   if(r.sp>=0){const n=Math.floor(r.sp/100),k=r.sp%100;return `<span class="spr" role="img" aria-label="${esc(alt)}" style="background-image:url(sp/${n}.jpg);background-position:${(k%10)/9*100}% ${Math.floor(k/10)/9*100}%"></span>`}
   return '<span class="no">Chưa có ảnh</span>';
@@ -490,7 +507,7 @@ const base=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim();
 
 const inCart=()=>Object.entries(cart).filter(([s])=>BY[s]&&BY[s].qty>0);
 const asks=()=>ask.filter(s=>BY[s]&&(!BY[s].qty||more[s]>0));
-function totals(){const it=inCart();return{it,n:it.reduce((a,[,q])=>a+q,0),v:it.reduce((a,[s,q])=>a+BY[s].price*q,0),a:asks().length}}
+function totals(){const it=inCart();return{it,n:it.reduce((a,[s,q])=>a+q*(BY[s].combo?BY[s].n:1),0),v:it.reduce((a,[s,q])=>a+BY[s].price*q,0),a:asks().length}}
 function badge(){
   const {n,v,a}=totals();
   for(const b of document.querySelectorAll('[data-n]'))b.textContent=n+a;
@@ -507,7 +524,7 @@ function ctl(r,big){
 }
 function card(r){
   const out=!r.qty;
-  return `<article class="card${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}">${art(r)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}${out?'<span class="low">Hết hàng</span>':r.qty<=2?`<span class="low">Còn ${r.qty}</span>`:''}${saleB(r)}</button><div class="meta"><small>${esc(r.code)} · ${esc(r.rarity)}${tag(r)}</small><b>${esc(r.name)}</b>${favBtn(r)}</div><div class="buy"><strong>${priceH(r)}<span>${out?'Giá tham khảo':`Còn ${r.qty} lá`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
+  return `<article class="card${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}">${art(r)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}${out?`<span class="low">${r.held?'Có khách giữ':'Hết hàng'}</span>`:r.qty<=2?`<span class="low">Còn ${r.qty}</span>`:''}${saleB(r)}</button><div class="meta"><small>${esc(r.code)} · ${esc(r.rarity)}${tag(r)}</small><b>${esc(r.name)}</b>${favBtn(r)}</div><div class="buy"><strong>${priceH(r)}<span>${out?(r.held?'Có khách đang giữ, có thể mở lại sau 24h':'Giá tham khảo'):`Còn ${r.qty} lá`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
 }
 const favBtn=r=>{const on=fav.includes(r.sku);return `<button type="button" class="fav" data-fav="${esc(r.sku)}" aria-pressed="${on}" aria-label="${on?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}</button>`};
 function rowItem(r){
@@ -825,7 +842,11 @@ if(/^https:\/\//.test(SHOP_CONTACT)){$('send').href=SHOP_CONTACT;$('send').hidde
 Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('vi.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('want.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,inf,vi,wt])=>{INFO=inf||{};VI=vi||{};WANT=new Set(Array.isArray(wt)?wt:[]);
   rows=d.rows.map(a=>Object.fromEntries(d.cols.map((c,i)=>[c,a[i]])));updated=d.updated||'';
   for(const r of rows){const x=INFO[r.sku.split('-')[0]]||[];r.cost=x[0]??null;r.pw=x[1]??null;r.might=x[2]??null;r.tags=String(x[3]||'').split(';').filter(t=>t&&t!=='None');r.text=x[4]||'';r.tv=VI[r.sku.split('-')[0]]||'';r.tn=norm(r.text+' '+r.tv);r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
+  const tnow=Date.now();
+  for(const [k,l] of Object.entries(d.holds||{})){const r=rows.find(x=>x.sku===k);if(!r)continue;const h=l.reduce((a,[q,e])=>a+(Date.parse(e)>tnow?q:0),0);r.held=Math.min(h,r.qty);r.qty-=r.held}
   BY=Object.fromEntries(rows.map(r=>[r.sku,r]));
+  for(const c of d.combos||[]){const k='COMBO-'+c.id;BY[k]={sku:k,combo:1,code:'Combo',name:c.name,desc:c.desc,n:c.n,finish:`${c.n} lá ${c.finish.toLowerCase()}`,price:c.price,was:c.was,qty:c.avail,sample:c.sample||[],rarity:'',set:'',type:'',domain:'',tags:[],text:''}}
+  const cl=Object.values(BY).filter(r=>r.combo&&r.qty>0);$('comboL').innerHTML=cl.map(comboCard).join('');$('comboS').hidden=!cl.length;
   for(const [s,q] of Object.entries(cart)){if(!BY[s]||!BY[s].qty)delete cart[s];else if(q>BY[s].qty)cart[s]=BY[s].qty}store.set('rb_shop_cart',cart);
   ask=asks();store.set('rb_shop_ask',ask);for(const s in more)if(!ask.includes(s))delete more[s];store.set('rb_shop_more',more);
   const uniq=k=>[...new Set(rows.map(r=>r[k]))];
