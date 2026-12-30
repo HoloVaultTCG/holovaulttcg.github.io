@@ -292,15 +292,6 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 #sell .two input{min-height:44px;border-radius:6px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;background:#fff}
 #sell textarea.out{min-height:120px;font-size:13px}
 @media(max-width:600px){#sell .two{grid-template-columns:1fr}}
-.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.mdk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 14px;background:var(--beige);border-radius:6px;padding:12px;align-items:start}
-.mdk .th{width:72px;grid-row:1/5}
-.mdk .th .spr,.mdk .th img{border-radius:4px}
-.mdk b{font-size:17px;line-height:1.25}
-.mdk small{color:var(--slate);font-size:13px;font-weight:600}
-.mdk .av{font-weight:800;font-variant-numeric:tabular-nums}
-.mdk .av span{display:block;font-size:13px;font-weight:600;color:var(--slate)}
-.mdk button{grid-column:2;justify-self:start;min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:var(--navy);color:var(--ivory);font-weight:700}
 .set3{width:100%;min-height:48px;margin-bottom:10px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:15px}
 .set3:hover{background:var(--beige)}
 .lang{display:inline-flex;margin:0 0 8px}
@@ -348,11 +339,6 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   <section id="feat" hidden>
     <div class="sh"><h2>Đáng chú ý</h2></div>
     <div class="strip" id="strip"></div>
-  </section>
-
-  <section id="metaS" hidden>
-    <div class="sh"><h2>Deck đang mạnh</h2><span class="count" id="metaN"></span></div>
-    <div class="decks" id="metaL"></div>
   </section>
 
   <section id="newS" hidden>
@@ -473,7 +459,7 @@ function art(r,alt=''){
   return '<span class="no">Chưa có ảnh</span>';
 }
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let rows=[],BY={},G={},INFO={},VI={},DECKS=[],LANG=store.get('rb_shop_lang','vi'),fav=store.get('rb_shop_fav',[]),VIEW=store.get('rb_shop_view','grid'),view=[],page=0,cart=store.get('rb_shop_cart',{}),ask=store.get('rb_shop_ask',[]),more=store.get('rb_shop_more',{}),seen=store.get('rb_shop_seen',[]),updated='',tt=0,cur='',sugI=-1,sugL=[],deckPlan=null;
+let rows=[],BY={},G={},INFO={},VI={},LANG=store.get('rb_shop_lang','vi'),fav=store.get('rb_shop_fav',[]),VIEW=store.get('rb_shop_view','grid'),view=[],page=0,cart=store.get('rb_shop_cart',{}),ask=store.get('rb_shop_ask',[]),more=store.get('rb_shop_more',{}),seen=store.get('rb_shop_seen',[]),updated='',tt=0,cur='',sugI=-1,sugL=[],deckPlan=null;
 const F={set:'',rar:'',fin:'',dom:'',pr:'',typ:'',cost:'',tag:'',only:false},PER=60,PERL=100;
 const TYP=[['Unit','Unit'],['Champion','Champion'],['Spell','Spell'],['Gear','Gear'],['Legend','Legend'],['Battlefield','Battlefield'],['Rune','Rune'],['Signature','Signature']];
 const typOk=(r,t)=>{const x=String(r.type);return t==='Unit'?/Unit/.test(x):t==='Champion'?/Champion/.test(x):t==='Spell'?/Spell/.test(x):t==='Gear'?/Gear/.test(x):t==='Signature'?/^Signature/.test(x):x.split(';').includes(t)};
@@ -743,28 +729,11 @@ function sellText(){
   const tot=sellPlan.reduce((a,l)=>a+offer(l.r)*l.q,0);
   return ['BÁN THẺ CHO HOLOVAULT',`Khách: ${$('sName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('sContact').value.trim()||'(chưa điền)'}`,'',...L,'',`Giá thu dự kiến: ${vnd(tot)}`,`(Theo bảng giá ngày ${updated.slice(0,10)}, thẻ Near Mint. Shop xem thẻ và xác nhận lại.)`].join('\n');
 }
-/* ---- deck meta ---- */
-function deckStat(txt){
-  const {want}=parseDeck(txt);let got=0,need=0,val=0,full=0;
-  for(const [b,q] of want){
-    const cs=G[b].slice().sort((a,c)=>a.price-c.price);let left=q;
-    for(const r of cs){if(!left)break;const t=Math.min(r.qty,left);left-=t;val+=t*r.price}
-    got+=q-left;need+=q;full+=q*Math.min(...cs.map(r=>r.price));
-  }
-  return {got,need,val};
-}
-function drawMeta(){
-  const l=DECKS.filter(d=>d&&d.list);$('metaS').hidden=!l.length;if(!l.length)return;
-  $('metaN').textContent='Kết quả giải gần đây';
-  $('metaL').innerHTML=l.map((d,i)=>{const st=deckStat(d.list);const lg=d.legend&&rows.find(r=>r.code.toLowerCase()===String(d.legend).toLowerCase());
-    return `<article class="mdk">${lg?th(lg):'<span class="th"></span>'}<b>${esc(d.name)}</b><small>${esc([d.by,d.event,d.date].filter(Boolean).join(' · '))}</small><span class="av">Shop có ${st.got}/${st.need} lá<span>${st.got?vnd(st.val)+' cho phần có sẵn':''}</span></span><button type="button" data-meta="${i}">Xem deck & thêm vào giỏ</button></article>`}).join('');
-}
 function open(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute('open','')}badge()}
 function shut(id){const d=$(id);d.close?d.close():d.removeAttribute('open');badge()}
 
 document.addEventListener('click',e=>{
   const t=e.target;
-  const mt=t.closest('[data-meta]');if(mt){const d=DECKS.filter(x=>x&&x.list)[+mt.dataset.meta];if(d){$('dText').value=d.list;$('dPref').value='';runDeck();open('deck')}return}
   if(t.closest('[data-sell]')){$('sText').value=store.get('rb_shop_sell','');$('sRule').textContent=`Giá thu bằng ${Math.round(BUY_RATE*100)}% giá bán tại shop, làm tròn xuống tới 1.000đ, áp dụng cho thẻ Near Mint. Lá có giá thu dưới ${vnd(BUY_MIN)} shop không thu lẻ. Giá chốt sau khi shop xem thẻ.`;if($('sText').value.trim())runSell();open('sell');$('sText').focus();return}
   if(t.id==='sCopy'){const miss=['sName','sContact'].filter(id=>!$(id).value.trim());if(miss.length){$('sMsg').textContent='Bạn điền tên và cách liên hệ để shop gọi lại nhé.';$(miss[0]).focus();return}
     for(const [a,b] of [['sName','cName'],['sContact','cContact']]){$(b).value=$(a).value;store.set('rb_shop_'+b,$(a).value)}
@@ -826,7 +795,7 @@ $('copy').addEventListener('click',async()=>{
 });
 if(/^https:\/\//.test(SHOP_CONTACT)){$('send').href=SHOP_CONTACT;$('send').hidden=false}
 
-Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('vi.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('decks.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,inf,vi,dk])=>{INFO=inf||{};VI=vi||{};DECKS=Array.isArray(dk)?dk:[];
+Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('vi.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,inf,vi])=>{INFO=inf||{};VI=vi||{};
   rows=d.rows.map(a=>Object.fromEntries(d.cols.map((c,i)=>[c,a[i]])));updated=d.updated||'';
   for(const r of rows){const x=INFO[r.sku.split('-')[0]]||[];r.cost=x[0]??null;r.pw=x[1]??null;r.might=x[2]??null;r.tags=String(x[3]||'').split(';').filter(t=>t&&t!=='None');r.text=x[4]||'';r.tv=VI[r.sku.split('-')[0]]||'';r.tn=norm(r.text+' '+r.tv);r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
   BY=Object.fromEntries(rows.map(r=>[r.sku,r]));
@@ -861,7 +830,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   const sd=(d.sold||[]).filter(x=>BY[x.sku]);
   $('soldL').innerHTML=sd.map(x=>{const r=BY[x.sku];return `<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · vừa bán ${x.qty} lá</small></button>`}).join('');
   $('soldS').hidden=!sd.length;
-  badge();filter();drawSeen();drawMeta();route();
+  badge();filter();drawSeen();route();
 }).catch(()=>{$('cnt').textContent='Không tải được danh sách thẻ. Bạn thử tải lại trang.'});
 }
 </script>
