@@ -286,6 +286,25 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .li .step{height:40px}.li .step button{height:40px;width:38px}.li .plus{width:44px;height:44px}
 .ctext{white-space:pre-line;font-size:15px;line-height:1.55;margin:0 0 18px;padding:12px 14px;background:#fff;border-radius:6px;border:1px solid var(--line)}
 .ctext b{font-weight:800}
+.flink{border:0;background:none;padding:0;margin-top:6px;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sell .two label{display:grid;gap:5px;font-size:14px;font-weight:700}
+#sell .two input{min-height:44px;border-radius:6px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;background:#fff}
+#sell textarea.out{min-height:120px;font-size:13px}
+@media(max-width:600px){#sell .two{grid-template-columns:1fr}}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mdk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 14px;background:var(--beige);border-radius:6px;padding:12px;align-items:start}
+.mdk .th{width:72px;grid-row:1/5}
+.mdk .th .spr,.mdk .th img{border-radius:4px}
+.mdk b{font-size:17px;line-height:1.25}
+.mdk small{color:var(--slate);font-size:13px;font-weight:600}
+.mdk .av{font-weight:800;font-variant-numeric:tabular-nums}
+.mdk .av span{display:block;font-size:13px;font-weight:600;color:var(--slate)}
+.mdk button{grid-column:2;justify-self:start;min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:var(--navy);color:var(--ivory);font-weight:700}
+.set3{width:100%;min-height:48px;margin-bottom:10px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:15px}
+.set3:hover{background:var(--beige)}
+.lang{display:inline-flex;margin:0 0 8px}
+.lang button{min-height:34px;font-size:13px}
 .qtags{display:flex;flex-wrap:wrap;gap:6px}
 .qtags button{min-height:32px;padding:0 10px;border-radius:4px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--navy)}
 .qtags button:hover{border-color:var(--gold)}
@@ -313,7 +332,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 <header class="in hero">
   <div>
     <h1>Pick your card</h1>
-    <div class="ctas"><a class="cta" href="#all">Xem tất cả thẻ <span aria-hidden="true">↓</span></a><button type="button" class="cta ghost" data-deck>Dán decklist</button></div>
+    <div class="ctas"><a class="cta" href="#all">Xem tất cả thẻ <span aria-hidden="true">↓</span></a><button type="button" class="cta ghost" data-deck>Dán decklist</button><button type="button" class="cta ghost" data-sell>Bán thẻ cho shop</button></div>
   </div>
   <figure class="stage"><div class="fan" id="fan"></div><figcaption id="figc"></figcaption></figure>
 </header>
@@ -329,6 +348,11 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   <section id="feat" hidden>
     <div class="sh"><h2>Đáng chú ý</h2></div>
     <div class="strip" id="strip"></div>
+  </section>
+
+  <section id="metaS" hidden>
+    <div class="sh"><h2>Deck đang mạnh</h2><span class="count" id="metaN"></span></div>
+    <div class="decks" id="metaL"></div>
   </section>
 
   <section id="newS" hidden>
@@ -367,7 +391,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
     <div class="sold" id="seenL"></div>
   </section>
 </main>
-<footer><div class="in"><img class="flogo" src="brand/logo_day_du.png" alt="HoloVault TCG Shop, est. 2026" width="109" height="120"><span>Giá tham khảo theo TCGplayer Market quy đổi VNĐ. Shop xác nhận lại khi nhận đơn.</span></div></footer>
+<footer><div class="in"><img class="flogo" src="brand/logo_day_du.png" alt="HoloVault TCG Shop, est. 2026" width="109" height="120"><span>Giá tham khảo theo TCGplayer Market quy đổi VNĐ. Shop xác nhận lại khi nhận đơn.<br><button type="button" class="flink" data-sell>Bạn có thẻ muốn bán? Shop thu mua thẻ Riftbound</button></span></div></footer>
 
 <div class="dock" id="dock"><span id="dockT"></span><button type="button" data-open-bag>Xem giỏ hàng</button></div>
 <div class="toast" id="toast" role="status"></div>
@@ -406,6 +430,18 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   </div>
 </dialog>
 
+<dialog class="quick deckd" id="sell" aria-labelledby="sellH">
+  <button type="button" class="x qclose" id="sellX" aria-label="Đóng">×</button>
+  <div class="dk">
+    <h2 id="sellH">Bán thẻ cho shop</h2>
+    <p class="hint">Dán danh sách thẻ bạn muốn bán, mỗi dòng một lá, ví dụ “2 Jinx, Demolitionist foil” hoặc “OGN-030 x3”. Trang báo giá thu dự kiến, bạn gửi danh sách cho shop để chốt.</p>
+    <textarea id="sText" aria-label="Danh sách thẻ muốn bán" placeholder="2 Jinx, Demolitionist foil&#10;OGN-004 x10&#10;1 Called Shot"></textarea>
+    <div class="drow"><label>Bản mặc định<select id="sFin"><option value="Normal">Normal</option><option value="Foil">Foil</option></select></label><button type="button" class="btn" id="sRun">Báo giá thu</button></div>
+    <div id="sRes"></div>
+    <p class="hint" id="sRule"></p>
+  </div>
+</dialog>
+
 <dialog class="drawer" id="favD" aria-labelledby="favH">
   <div class="dh"><h2 id="favH">Yêu thích</h2><button type="button" class="x" id="favX" aria-label="Đóng">×</button></div>
   <div class="dbody"><ul class="lines" id="favL"></ul></div>
@@ -421,6 +457,8 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 
 <script>
 {
+const BUY_RATE=0.5; // giá thu = 50% giá bán của shop, làm tròn xuống 1.000đ
+const BUY_MIN=1000; // lá có giá thu thấp hơn mức này thì không thu lẻ
 const SHOP_CONTACT=''; // https://zalo.me/... hoặc https://m.me/... ; để trống thì ẩn nút
 const SHOP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://holovaulttcg.github.io/'; // link chia sẻ từng lá
 const $=id=>document.getElementById(id);
@@ -435,7 +473,7 @@ function art(r,alt=''){
   return '<span class="no">Chưa có ảnh</span>';
 }
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let rows=[],BY={},G={},INFO={},fav=store.get('rb_shop_fav',[]),VIEW=store.get('rb_shop_view','grid'),view=[],page=0,cart=store.get('rb_shop_cart',{}),ask=store.get('rb_shop_ask',[]),more=store.get('rb_shop_more',{}),seen=store.get('rb_shop_seen',[]),updated='',tt=0,cur='',sugI=-1,sugL=[],deckPlan=null;
+let rows=[],BY={},G={},INFO={},VI={},DECKS=[],LANG=store.get('rb_shop_lang','vi'),fav=store.get('rb_shop_fav',[]),VIEW=store.get('rb_shop_view','grid'),view=[],page=0,cart=store.get('rb_shop_cart',{}),ask=store.get('rb_shop_ask',[]),more=store.get('rb_shop_more',{}),seen=store.get('rb_shop_seen',[]),updated='',tt=0,cur='',sugI=-1,sugL=[],deckPlan=null;
 const F={set:'',rar:'',fin:'',dom:'',pr:'',typ:'',cost:'',tag:'',only:false},PER=60,PERL=100;
 const TYP=[['Unit','Unit'],['Champion','Champion'],['Spell','Spell'],['Gear','Gear'],['Legend','Legend'],['Battlefield','Battlefield'],['Rune','Rune'],['Signature','Signature']];
 const typOk=(r,t)=>{const x=String(r.type);return t==='Unit'?/Unit/.test(x):t==='Champion'?/Champion/.test(x):t==='Spell'?/Spell/.test(x):t==='Gear'?/Gear/.test(x):t==='Signature'?/^Signature/.test(x):x.split(';').includes(t)};
@@ -458,9 +496,10 @@ function badge(){
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)}
 function ctl(r,big){
   if(!r.qty){const on=ask.includes(r.sku);return `<button type="button" class="ask" data-ask="${esc(r.sku)}" aria-pressed="${on}">${on?'Đã thêm hỏi':'Hỏi hàng'}</button>`}
-  const q=cart[r.sku]||0;
-  return q?`<div class="step"><button type="button" data-d="-1" data-s="${esc(r.sku)}" aria-label="Bớt 1">−</button><span>${q}</span><button type="button" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm 1"${q>=r.qty?' disabled':''}>+</button></div>`
-   :`<button type="button" class="plus" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm ${esc(r.name)} vào giỏ">${big?'Thêm vào giỏ':'+'}</button>`;
+  const q=cart[r.sku]||0,n3=Math.min(3,r.qty);
+  const p3=big&&r.qty>=2&&q<n3?`<button type="button" class="set3" data-set="${n3}" data-s="${esc(r.sku)}">${n3===3?'Lấy đủ 3 lá':'Lấy cả 2 lá'} · ${vnd(r.price*n3)}</button>`:'';
+  return p3+(q?`<div class="step"><button type="button" data-d="-1" data-s="${esc(r.sku)}" aria-label="Bớt 1">−</button><span>${q}</span><button type="button" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm 1"${q>=r.qty?' disabled':''}>+</button></div>`
+   :`<button type="button" class="plus" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm ${esc(r.name)} vào giỏ">${big?'Thêm vào giỏ':'+'}</button>`);
 }
 function card(r){
   const out=!r.qty;
@@ -557,7 +596,7 @@ function quick(sku){
   const r=BY[sku];if(!r)return;
   const big=r.il&&BIG?`<img src="img_l/${r.sku.split('-')[0]}.jpg" alt="${esc(r.name)}" width="600" height="838" onerror="this.onerror=null;this.src='${pic(r)}'">`:art(r,r.name);
   const kw=t=>esc(t).replace(/\[([A-Z][A-Z0-9 ]*)\]/g,'<b>$1</b>');
-  $('qBody').innerHTML=`<div class="pic" data-zoom="${esc(r.sku)}" role="button" tabindex="0" aria-label="Phóng to ảnh">${big}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}</div><div><span class="k">${esc(r.code)} · ${esc(r.set)}${tag(r)}</span><h2 id="qName">${esc(r.name)}</h2><dl>${r.cost!=null||r.might!=null?`<dt>Chỉ số</dt><dd>${[r.cost!=null?`${r.cost} năng lượng`:'',r.pw?`${r.pw} power`:'',r.might!=null?`${r.might} Might`:''].filter(Boolean).join(' · ')}</dd>`:''}<dt>Finish</dt><dd>${esc(r.finish)}</dd><dt>Độ hiếm</dt><dd>${esc(r.rarity)}</dd>${r.type?`<dt>Loại</dt><dd>${esc(r.type)}</dd>`:''}${r.domain&&r.domain!=='None'?`<dt>Domain</dt><dd>${esc(r.domain.replace(/;/g,', '))}</dd>`:''}${r.ban?`<dt>Thi đấu</dt><dd>${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}</dd>`:''}${r.tags.length?`<dt>Tag</dt><dd class="qtags">${r.tags.map(t=>`<button type="button" data-tagf="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}<dt>Còn</dt><dd>${r.qty?r.qty+' lá':'Hết hàng'}</dd></dl>${r.text?`<p class="ctext">${kw(r.text)}</p>`:''}<div class="price">${vnd(r.price)}</div><div class="addw" data-ctl="${esc(r.sku)}">${ctl(r,1)}</div><div class="qx"><button type="button" class="fav" data-fav="${esc(r.sku)}" data-lbl aria-pressed="${fav.includes(r.sku)}" aria-label="${fav.includes(r.sku)?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}<span>${fav.includes(r.sku)?'Đã thích':'Yêu thích'}</span></button><button type="button" class="share" data-share=""${esc(r.sku)}">Sao chép link lá này</button><input class="lnk" id="lnk" readonly aria-label="Link lá này" hidden></div>${others(r)}</div>`;
+  $('qBody').innerHTML=`<div class="pic" data-zoom="${esc(r.sku)}" role="button" tabindex="0" aria-label="Phóng to ảnh">${big}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}</div><div><span class="k">${esc(r.code)} · ${esc(r.set)}${tag(r)}</span><h2 id="qName">${esc(r.name)}</h2><dl>${r.cost!=null||r.might!=null?`<dt>Chỉ số</dt><dd>${[r.cost!=null?`${r.cost} năng lượng`:'',r.pw?`${r.pw} power`:'',r.might!=null?`${r.might} Might`:''].filter(Boolean).join(' · ')}</dd>`:''}<dt>Finish</dt><dd>${esc(r.finish)}</dd><dt>Độ hiếm</dt><dd>${esc(r.rarity)}</dd>${r.type?`<dt>Loại</dt><dd>${esc(r.type)}</dd>`:''}${r.domain&&r.domain!=='None'?`<dt>Domain</dt><dd>${esc(r.domain.replace(/;/g,', '))}</dd>`:''}${r.ban?`<dt>Thi đấu</dt><dd>${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}</dd>`:''}${r.tags.length?`<dt>Tag</dt><dd class="qtags">${r.tags.map(t=>`<button type="button" data-tagf="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}<dt>Còn</dt><dd>${r.qty?r.qty+' lá':'Hết hàng'}</dd></dl>${r.text?`${r.tv?`<div class="seg lang" data-s="${esc(r.sku)}" role="group" aria-label="Ngôn ngữ nội dung lá"><button type="button" data-lang="vi" aria-pressed="${LANG==='vi'}">Tiếng Việt</button><button type="button" data-lang="en" aria-pressed="${LANG!=='vi'}">English</button></div>`:''}<p class="ctext" id="ctext" lang="${r.tv&&LANG==='vi'?'vi':'en'}">${kw(r.tv&&LANG==='vi'?r.tv:r.text)}</p>`:''}<div class="price">${vnd(r.price)}</div><div class="addw" data-ctl="${esc(r.sku)}">${ctl(r,1)}</div><div class="qx"><button type="button" class="fav" data-fav="${esc(r.sku)}" data-lbl aria-pressed="${fav.includes(r.sku)}" aria-label="${fav.includes(r.sku)?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}<span>${fav.includes(r.sku)?'Đã thích':'Yêu thích'}</span></button><button type="button" class="share" data-share=""${esc(r.sku)}">Sao chép link lá này</button><input class="lnk" id="lnk" readonly aria-label="Link lá này" hidden></div>${others(r)}</div>`;
   $('quick').scrollTop=0;cur=sku;
   seen=[sku,...seen.filter(x=>x!==sku)].slice(0,12);store.set('rb_shop_seen',seen);drawSeen();
   if(location.hash!=='#c-'+sku)try{location.replace('#c-'+sku)}catch(e){}
@@ -574,6 +613,7 @@ function drawSeen(){
   $('seenS').hidden=!l.length;
 }
 function route(){
+  if(/^#(thu-mua|ban-the)$/i.test(location.hash)){const b=document.querySelector('[data-sell]');if(b&&!$('sell').open)b.click();return}
   const m=location.hash.match(/^#c-(\d+-[fn])$/i);if(!m)return;
   const s=m[1].toUpperCase();if(BY[s]&&!($('quick').open&&cur===s))quick(s);
 }
@@ -663,14 +703,77 @@ function applyDeck(){
   deckPlan=null;$('dRes').innerHTML='';shut('deck');drawBag();open('bag');badge();
   toast(`Đã thêm ${n} lá vào giỏ${a?`, hỏi thêm ${a} lá`:''}`);
 }
+/* ---- thu mua ---- */
+let sellPlan=null;
+const offer=r=>{const v=Math.floor(r.price*BUY_RATE/1000)*1000;return v>=BUY_MIN?v:0};
+function pickFor(b,fin,raw){
+  const cs=G[b];if(!cs)return null;
+  const f=/\bfoil\b/i.test(raw)?'Foil':/\bnormal\b/i.test(raw)?'Normal':fin;
+  const cm=raw.match(/\b([a-z]{2,3})[-\s]?(\d{3}[a-z]?)\b/i);
+  const code=cm?(cm[1]+'-'+cm[2]).toLowerCase():'';
+  const pool=code?cs.filter(r=>r.code.toLowerCase()===code):cs.filter(r=>r.name===r.base);
+  const l=(pool.length?pool:cs);
+  return l.find(r=>r.finish===f)||l[0];
+}
+function runSell(){
+  const txt=$('sText').value;store.set('rb_shop_sell',txt);
+  if(!txt.trim()){$('sRes').innerHTML='';sellPlan=null;return}
+  const fin=$('sFin').value,lines=[],bad=[];
+  for(let ln of txt.split(/\r?\n/)){
+    ln=ln.replace(/^[-*•·\s]+/,'').trim();if(!ln||ln.startsWith('#')||ln.startsWith('//'))continue;
+    let q=1,m,raw=ln;
+    if(m=ln.match(/^(\d+)\s*[x×]?\s+(.+)$/i)){q=+m[1];ln=m[2]}
+    else if(m=ln.match(/^(.+?)\s*(?:[x×]\s*(\d+)|\((\d+)\))$/i)){q=+(m[2]||m[3]);ln=m[1]}
+    if(!q)continue;
+    const f=findCard(ln.trim());
+    if(!f||!f.b){bad.push(f||{miss:ln,sug:[]});continue}
+    const r=pickFor(f.b,fin,raw);if(!r){bad.push({miss:ln,sug:[]});continue}
+    const ex=lines.find(x=>x.r===r);if(ex)ex.q+=q;else lines.push({r,q});
+  }
+  sellPlan=lines;
+  const tot=lines.reduce((a,l)=>a+offer(l.r)*l.q,0),n=lines.reduce((a,l)=>a+l.q,0),no=lines.filter(l=>!offer(l.r)).reduce((a,l)=>a+l.q,0);
+  $('sRes').innerHTML=`<p class="dsum">Giá thu dự kiến ${vnd(tot)}<span>${n} lá${no?` · ${no} lá giá thấp, shop không thu lẻ`:''}${bad.length?` · ${bad.length} dòng không nhận ra`:''}</span></p>
+  <ul class="dl">${lines.map(l=>{const o=offer(l.r);return `<li>${o?'<span class="st">Thu</span>':'<span class="st no">Không thu lẻ</span>'}<b>${l.q} × ${esc(l.r.name)}</b><em>${o?vnd(o*l.q):''}</em><small>${esc(l.r.code)} · ${esc(l.r.finish)}${o?` · ${vnd(o)}/lá`:''}</small></li>`}).join('')}${bad.map(x=>`<li><span class="st no">?</span><b>${esc(x.miss)}</b><em></em><small>Không tìm thấy lá này${x.sug&&x.sug.length?`. Có phải: ${x.sug.map(esc).join(' / ')}?`:''}</small></li>`).join('')}</ul>
+  ${lines.length?`<div class="two"><label>Tên của bạn<input id="sName" autocomplete="name" value="${esc($('cName').value)}"></label><label>Điện thoại / Zalo / Facebook<input id="sContact" autocomplete="tel" value="${esc($('cContact').value)}"></label></div>
+  <div class="dfo"><span class="hint" id="sMsg" role="status">Sao chép rồi dán vào tin nhắn gửi shop.</span><button type="button" class="btn" id="sCopy">Sao chép danh sách bán</button></div>
+  <textarea class="out" id="sOut" readonly aria-label="Nội dung gửi shop" hidden></textarea>`:''}`;
+}
+function sellText(){
+  const L=sellPlan.map(l=>{const o=offer(l.r);return `${l.q} x ${l.r.name} · ${l.r.code} · ${l.r.finish} · ${o?vnd(o)+(l.q>1?' = '+vnd(o*l.q):''):'không thu lẻ'} [${l.r.sku}]`});
+  const tot=sellPlan.reduce((a,l)=>a+offer(l.r)*l.q,0);
+  return ['BÁN THẺ CHO HOLOVAULT',`Khách: ${$('sName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('sContact').value.trim()||'(chưa điền)'}`,'',...L,'',`Giá thu dự kiến: ${vnd(tot)}`,`(Theo bảng giá ngày ${updated.slice(0,10)}, thẻ Near Mint. Shop xem thẻ và xác nhận lại.)`].join('\n');
+}
+/* ---- deck meta ---- */
+function deckStat(txt){
+  const {want}=parseDeck(txt);let got=0,need=0,val=0,full=0;
+  for(const [b,q] of want){
+    const cs=G[b].slice().sort((a,c)=>a.price-c.price);let left=q;
+    for(const r of cs){if(!left)break;const t=Math.min(r.qty,left);left-=t;val+=t*r.price}
+    got+=q-left;need+=q;full+=q*Math.min(...cs.map(r=>r.price));
+  }
+  return {got,need,val};
+}
+function drawMeta(){
+  const l=DECKS.filter(d=>d&&d.list);$('metaS').hidden=!l.length;if(!l.length)return;
+  $('metaN').textContent='Kết quả giải gần đây';
+  $('metaL').innerHTML=l.map((d,i)=>{const st=deckStat(d.list);const lg=d.legend&&rows.find(r=>r.code.toLowerCase()===String(d.legend).toLowerCase());
+    return `<article class="mdk">${lg?th(lg):'<span class="th"></span>'}<b>${esc(d.name)}</b><small>${esc([d.by,d.event,d.date].filter(Boolean).join(' · '))}</small><span class="av">Shop có ${st.got}/${st.need} lá<span>${st.got?vnd(st.val)+' cho phần có sẵn':''}</span></span><button type="button" data-meta="${i}">Xem deck & thêm vào giỏ</button></article>`}).join('');
+}
 function open(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute('open','')}badge()}
 function shut(id){const d=$(id);d.close?d.close():d.removeAttribute('open');badge()}
 
 document.addEventListener('click',e=>{
   const t=e.target;
+  const mt=t.closest('[data-meta]');if(mt){const d=DECKS.filter(x=>x&&x.list)[+mt.dataset.meta];if(d){$('dText').value=d.list;$('dPref').value='';runDeck();open('deck')}return}
+  if(t.closest('[data-sell]')){$('sText').value=store.get('rb_shop_sell','');$('sRule').textContent=`Giá thu bằng ${Math.round(BUY_RATE*100)}% giá bán tại shop, làm tròn xuống tới 1.000đ, áp dụng cho thẻ Near Mint. Lá có giá thu dưới ${vnd(BUY_MIN)} shop không thu lẻ. Giá chốt sau khi shop xem thẻ.`;if($('sText').value.trim())runSell();open('sell');$('sText').focus();return}
+  if(t.id==='sCopy'){const miss=['sName','sContact'].filter(id=>!$(id).value.trim());if(miss.length){$('sMsg').textContent='Bạn điền tên và cách liên hệ để shop gọi lại nhé.';$(miss[0]).focus();return}
+    for(const [a,b] of [['sName','cName'],['sContact','cContact']]){$(b).value=$(a).value;store.set('rb_shop_'+b,$(a).value)}
+    const tx=sellText();(async()=>{try{await navigator.clipboard.writeText(tx);$('sMsg').textContent='Đã sao chép. Dán vào tin nhắn gửi shop là xong.'}catch(e){const o=$('sOut');o.hidden=false;o.value=tx;o.focus();o.select();$('sMsg').textContent='Không tự sao chép được. Nội dung đã được chọn sẵn, bạn bấm sao chép nhé.'}})();return}
+  const s3=t.closest('[data-set]');if(s3){setQty(s3.dataset.s,Number(s3.dataset.set));return}
   const b=t.closest('[data-d]');if(b){const s=b.dataset.s;setQty(s,(cart[s]||0)+Number(b.dataset.d));return}
   const a=t.closest('[data-ask]');if(a){toggleAsk(a.dataset.ask);return}
   const rm=t.closest('[data-rm]');if(rm){setQty(rm.dataset.rm,0);return}
+  const lg=t.closest('[data-lang]');if(lg){LANG=lg.dataset.lang;store.set('rb_shop_lang',LANG);for(const x of lg.parentNode.children)x.setAttribute('aria-pressed',x===lg);const r=BY[lg.parentNode.dataset.s],c=$('ctext');if(r&&c){const v=LANG==='vi'&&r.tv;c.lang=v?'vi':'en';c.innerHTML=(v?r.tv:r.text).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])).replace(/\[([A-Z][A-Z0-9 ]*)\]/g,'<b>$1</b>')}return}
   const fv=t.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
   if(t.closest('[data-open-fav]')){drawFav();open('favD');return}
   const zm=t.closest('[data-zoom]');if(zm){const r=BY[zm.dataset.zoom];if(r){$('zoomI').src=r.il&&BIG?`img_l/${r.sku.split('-')[0]}.jpg`:pic(r);$('zoomI').alt=r.name;if((r.il&&BIG)||r.img)open('zoom')}return}
@@ -702,7 +805,7 @@ $('dRun').addEventListener('click',runDeck);$('dPref').addEventListener('change'
 $('dText').addEventListener('input',()=>store.set('rb_shop_deck',$('dText').value));
 $('dRes').addEventListener('click',e=>{if(e.target.closest('#dAdd'))applyDeck()});
 $('deckX').addEventListener('click',()=>shut('deck'));
-$('favX').addEventListener('click',()=>shut('favD'));$('zoomX').addEventListener('click',()=>shut('zoom'));$('zoomI').addEventListener('click',()=>shut('zoom'));
+$('favX').addEventListener('click',()=>shut('favD'));$('sellX').addEventListener('click',()=>shut('sell'));$('sRun').addEventListener('click',runSell);$('sFin').addEventListener('change',runSell);$('zoomX').addEventListener('click',()=>shut('zoom'));$('zoomI').addEventListener('click',()=>shut('zoom'));
 $('favAdd').addEventListener('click',()=>{let n=0;for(const s of fav){const r=BY[s];if(r&&r.qty>0&&!cart[s]){cart[s]=1;n++;refresh(s)}}store.set('rb_shop_cart',cart);badge();drawFav();toast(`Đã thêm ${n} lá vào giỏ`)});
 $('favAsk').addEventListener('click',()=>{let n=0;for(const s of fav){const r=BY[s];if(r&&!r.qty&&!ask.includes(s)){ask.push(s);n++;refresh(s)}}store.set('rb_shop_ask',ask);badge();drawFav();toast(`Đã thêm ${n} lá vào phần hỏi hàng`)});
 $('tagsel').addEventListener('change',e=>setTag(e.target.value));
@@ -711,7 +814,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
 addEventListener('hashchange',route);
 $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=Number(b.dataset.pg);draw();$('all').scrollIntoView({block:'start'})});
 $('bagX').addEventListener('click',()=>shut('bag'));$('quickX').addEventListener('click',()=>shut('quick'));
-for(const id of['bag','quick','deck','favD','zoom']){$(id).addEventListener('click',e=>{if(e.target===$(id))shut(id)});$(id).addEventListener('close',badge)}
+for(const id of['bag','quick','deck','favD','zoom','sell']){$(id).addEventListener('click',e=>{if(e.target===$(id))shut(id)});$(id).addEventListener('close',badge)}
 $('quick').addEventListener('close',()=>{cur='';if(/^#c-/i.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 for(const id of['cName','cContact','cNote']){$(id).value=store.get('rb_shop_'+id,'');$(id).addEventListener('input',()=>{store.set('rb_shop_'+id,$(id).value);$(id).removeAttribute('aria-invalid');if(inCart().length||asks().length)$('otext').value=orderText()})}
 $('copy').addEventListener('click',async()=>{
@@ -723,9 +826,9 @@ $('copy').addEventListener('click',async()=>{
 });
 if(/^https:\/\//.test(SHOP_CONTACT)){$('send').href=SHOP_CONTACT;$('send').hidden=false}
 
-Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,inf])=>{INFO=inf||{};
+Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('vi.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('decks.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,inf,vi,dk])=>{INFO=inf||{};VI=vi||{};DECKS=Array.isArray(dk)?dk:[];
   rows=d.rows.map(a=>Object.fromEntries(d.cols.map((c,i)=>[c,a[i]])));updated=d.updated||'';
-  for(const r of rows){const x=INFO[r.sku.split('-')[0]]||[];r.cost=x[0]??null;r.pw=x[1]??null;r.might=x[2]??null;r.tags=String(x[3]||'').split(';').filter(t=>t&&t!=='None');r.text=x[4]||'';r.tn=norm(r.text);r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
+  for(const r of rows){const x=INFO[r.sku.split('-')[0]]||[];r.cost=x[0]??null;r.pw=x[1]??null;r.might=x[2]??null;r.tags=String(x[3]||'').split(';').filter(t=>t&&t!=='None');r.text=x[4]||'';r.tv=VI[r.sku.split('-')[0]]||'';r.tn=norm(r.text+' '+r.tv);r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
   BY=Object.fromEntries(rows.map(r=>[r.sku,r]));
   for(const [s,q] of Object.entries(cart)){if(!BY[s]||!BY[s].qty)delete cart[s];else if(q>BY[s].qty)cart[s]=BY[s].qty}store.set('rb_shop_cart',cart);
   ask=asks();store.set('rb_shop_ask',ask);for(const s in more)if(!ask.includes(s))delete more[s];store.set('rb_shop_more',more);
@@ -758,7 +861,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   const sd=(d.sold||[]).filter(x=>BY[x.sku]);
   $('soldL').innerHTML=sd.map(x=>{const r=BY[x.sku];return `<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · vừa bán ${x.qty} lá</small></button>`}).join('');
   $('soldS').hidden=!sd.length;
-  badge();filter();drawSeen();route();
+  badge();filter();drawSeen();drawMeta();route();
 }).catch(()=>{$('cnt').textContent='Không tải được danh sách thẻ. Bạn thử tải lại trang.'});
 }
 </script>
