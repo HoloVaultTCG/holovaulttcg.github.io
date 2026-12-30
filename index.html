@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoloVault</title>
+<link rel="icon" href="brand/icon.png">
+<link rel="apple-touch-icon" href="brand/icon.png">
+<meta name="description" content="HoloVault TCG Shop: thẻ Riftbound còn hàng, giá VNĐ, đặt hàng qua tin nhắn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoloVault">
+<meta property="og:title" content="HoloVault · Pick your card">
+<meta property="og:description" content="Thẻ Riftbound còn hàng, giá VNĐ. Chọn lá, dán decklist, gửi đơn qua tin nhắn.">
+<meta property="og:url" content="https://holovaulttcg.github.io/">
+<meta property="og:image" content="https://holovaulttcg.github.io/brand/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="claude:search" content="HoloVault, cửa hàng thẻ bài Riftbound cho khách: xem các lá còn hàng và hết hàng với ảnh, giá VNĐ và số lượng, lọc theo set, domain, độ hiếm, khoảng giá, có gợi ý khi gõ tìm. Dán decklist để tự cho lá còn hàng vào giỏ, xem các bản in khác của một lá, sao chép link từng lá, xem lại lá vừa xem. Giỏ hàng tạo tin nhắn đặt hoặc hỏi hàng để gửi shop. Giao diện nền ngà, navy và vàng champagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FAF7F0;--navy:#142B4A;--beige:#E8D8BF;--gold:#C4A46A;--slate:#34445A;--line:#e5dac6;--well:#efe4d2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;color-scheme:light;background:var(--ivory);color:var(--navy);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+h1,h2{font-family:Manrope,system-ui,sans-serif;color:var(--navy);font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--navy)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{background:var(--navy);color:var(--ivory)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid rgb(232 216 191/.16)}
+.logo{font:800 22px/1 Manrope,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ivory);display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:36px;width:auto;display:block}
+.bag{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;font-weight:700;color:var(--navy)}
+.bag b{min-width:26px;height:26px;border-radius:999px;background:var(--navy);color:var(--ivory);display:grid;place-items:center;font-size:14px;padding:0 6px}
+nav .bag{border-color:var(--gold);color:var(--ivory)}
+nav .bag b{background:var(--gold);color:var(--navy)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--ivory);margin-bottom:28px}
+.hero p{font-size:18px;color:var(--beige);max-width:38ch;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:6px;background:var(--beige);color:var(--navy);font-weight:800;text-decoration:none}
+.cta:hover{background:var(--ivory)}
+.stage{position:relative;margin:0;aspect-ratio:1/0.82;border-radius:8px;background:var(--slate);overflow:hidden;display:grid;place-items:center}
+.fan{position:relative;width:86%;height:78%}
+.fan button{position:absolute;top:50%;left:50%;width:40%;aspect-ratio:5/7;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--well);box-shadow:0 22px 40px -12px rgb(5 14 28/.7);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .25s}
+.fan button:hover{transform:translate(-50%,-54%) translateX(var(--x)) rotate(var(--r))}
+.fan img{width:100%;height:100%;object-fit:cover;display:block}
+.stage figcaption{position:absolute;left:20px;bottom:14px;right:20px;color:var(--beige);font-size:14px;font-weight:600}
+
+.bar{position:sticky;top:0;z-index:20;background:rgb(250 247 240/.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:20px;height:20px;stroke:var(--slate)}
+.search input{width:100%;min-height:48px;border-radius:6px;border:1.5px solid var(--line);background:#fff;padding:0 18px 0 46px}
+.search input:focus,.form input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgb(196 164 106/.3)}
+select{min-height:48px;border-radius:6px;border:1.5px solid var(--line);background:#fff;padding:0 14px}
+.bar .bag{min-height:48px}
+
+.filters{display:grid;gap:10px;padding-top:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--navy)}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.chip small{font-size:13px;opacity:.7;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--beige);border-radius:6px;padding:4px}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:4px;background:transparent;font-weight:700;font-size:15px;color:var(--slate)}
+.seg button[aria-pressed=true]{background:var(--ivory);color:var(--navy);box-shadow:0 1px 3px rgb(20 43 74/.15)}
+.count{color:var(--slate);font-size:15px}
+
+section{padding-top:clamp(30px,4vw,48px)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:16px}
+.sh h2{font-size:clamp(26px,3.2vw,36px)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,18vw,210px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip .card{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:34px}
+.pager button{min-width:44px;min-height:44px;padding:0 12px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--navy)}
+.pager button:hover:not(:disabled){border-color:var(--gold)}
+.pager button[aria-current=page]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+.pager span{min-width:24px;text-align:center;color:var(--slate)}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--beige);border-radius:6px;padding:10px 10px 12px;border:1.5px solid transparent}
+.card.on{border-color:var(--gold)}
+.pic{position:relative;display:block;width:100%;aspect-ratio:5/7;padding:0;border:0;border-radius:4px;background:var(--well);overflow:hidden;cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .pic img{transform:scale(1.035)}
+.pic .no{display:grid;place-items:center;height:100%;color:var(--slate);font-size:14px}
+.foil{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;padding:2px 8px;border-radius:3px}
+.low{position:absolute;top:10px;right:10px;background:var(--navy);color:var(--ivory);font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
+.meta{display:grid;gap:2px;padding:0 4px}
+.meta small{color:var(--slate);font-size:13px;font-weight:600}
+.meta b{font-size:16px;line-height:1.3}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:0 4px}
+.buy strong{white-space:nowrap;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.buy strong span{display:block;font-size:13px;font-weight:600;color:var(--slate)}
+.plus{width:44px;height:44px;flex:none;border-radius:6px;border:0;background:var(--navy);color:var(--ivory);font-size:24px;line-height:1;display:grid;place-items:center}
+.plus:hover{background:var(--slate)}
+.step{display:flex;align-items:center;border-radius:6px;background:var(--navy);color:var(--ivory);height:44px}
+.step button{width:40px;height:44px;border:0;background:transparent;color:inherit;font-size:20px;font-weight:700}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step span{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.empty{padding:48px 20px;text-align:center;color:var(--slate);border:1.5px dashed var(--gold);border-radius:6px}
+.empty b,.nobag b{display:block;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px}
+
+footer{margin-top:clamp(40px,6vw,72px);background:var(--navy);color:var(--beige);padding-top:30px;padding-bottom:110px;font-size:14px;border-top:3px solid var(--gold)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:center}
+.flogo{height:120px;width:auto;display:block}
+
+dialog{border:0;padding:0;color:var(--navy);background:var(--ivory)}
+dialog::backdrop{background:rgb(10 22 40/.55)}
+.drawer{margin:0 0 0 auto;width:min(460px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;flex-direction:column}
+.drawer[open]{display:flex}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.dbody{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--beige)}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.lines img,.lines .ph{width:58px;aspect-ratio:5/7;border-radius:7px;object-fit:cover;background:var(--well);grid-row:span 2}
+.lines .nm{font-weight:700;line-height:1.3}
+.lines .mt{color:var(--slate);font-size:13px;font-weight:600}
+.lines .tt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.lines .ctl{grid-column:2/4;display:flex;justify-content:space-between;align-items:center}
+.lines .step{height:38px}.lines .step button{height:38px;width:36px}
+.rm{border:0;background:transparent;color:var(--slate);font-weight:600;font-size:14px;text-decoration:underline;min-height:38px;padding:0}
+.nobag{text-align:center;padding:48px 10px;color:var(--slate)}
+.form{display:grid;gap:12px;margin-top:18px}
+.form label{display:grid;gap:5px;font-size:14px;font-weight:700}
+.form input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 14px;width:100%}
+.form input[aria-invalid=true]{border-color:#a3392a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-height:32px}
+#otext{width:100%;min-height:170px;margin-top:8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.total span{color:var(--slate);font-weight:700}
+.total strong{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.go{display:grid;gap:10px}
+.go button,.go a{min-height:54px;border-radius:6px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.go .primary{border:0;background:var(--navy);color:var(--ivory);font-size:17px}
+.go .primary:hover{background:var(--slate)}
+.go .primary:disabled{opacity:.45;cursor:not-allowed}
+.go a{border:1.5px solid var(--navy);color:var(--navy)}
+#msg{min-height:22px;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--navy)}
+#msg.err{color:#a3392a}
+
+.quick{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;margin:auto}
+.qv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px}
+.qv .pic{cursor:default;border-radius:6px}
+.qv h2{font-size:clamp(26px,3.4vw,38px);margin:6px 0 10px;padding-right:44px}
+.qv .k{color:var(--slate);font-weight:700;font-size:14px}
+.qv dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0 22px;padding:16px 0;border-block:1px solid var(--line)}
+.qv dt{color:var(--slate);font-weight:600}.qv dd{margin:0;font-weight:700}
+.qv .price{font-size:32px;font-weight:800;line-height:1;margin-bottom:18px}
+.addw .plus,.addw .step{width:100%;height:54px}
+.addw .plus{font-size:17px;font-weight:800}
+.addw .step{justify-content:space-between;padding:0 8px}
+.addw .step button{height:54px;width:54px}
+.qclose{position:absolute;top:14px;right:14px;background:var(--ivory);z-index:1}
+
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--ivory);border-radius:8px;padding:8px 8px 8px 20px;box-shadow:0 14px 30px -10px rgb(10 22 40/.6);max-width:620px;margin:0 auto}
+.dock.on{display:flex}
+.dock span{font-weight:700}
+.dock button{min-height:46px;padding:0 20px;border-radius:6px;border:0;background:var(--gold);color:var(--navy);font-weight:800}
+.toast{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:40;background:var(--navy);color:var(--ivory);border:1px solid var(--gold);padding:10px 18px;border-radius:6px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1}
+
+@media(prefers-reduced-motion:no-preference){.drawer[open]{animation:slide .28s ease-out}.quick[open]{animation:rise .22s ease-out}}
+@keyframes slide{from{translate:100% 0}}
+@keyframes rise{from{opacity:0;translate:0 16px}}
+@keyframes up{from{translate:0 100%}}
+@media(prefers-reduced-motion:reduce){.fan button,.pic img,.toast{transition:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.stage{aspect-ratio:1/0.72}.hero p{max-width:none}}
+@media(max-width:600px){
+  .bar .bag{display:none}
+  .bar select{width:112px;padding:0 10px}.search input{padding-right:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{padding:8px 8px 10px}
+  .buy strong{font-size:16px}
+  .drawer{margin:auto 0 0;width:100vw;height:auto;max-height:92dvh;border-radius:12px 12px 0 0}
+  .two{grid-template-columns:1fr}
+  .qv{grid-template-columns:1fr;padding:18px}.qv .pic{max-width:260px;margin:0 auto}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){.drawer[open]{animation:up .28s ease-out}}
+.spr{display:block;width:100%;height:100%;background-size:1000% 1000%;background-repeat:no-repeat}
+.out .pic img,.out .pic .spr{filter:grayscale(.8);opacity:.55}
+.out .buy strong{color:var(--slate)}
+.ask{min-height:44px;padding:0 12px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap}
+.ask:hover{background:var(--ivory)}
+.ask[aria-pressed=true]{background:var(--navy);color:var(--ivory)}
+.addw .ask{width:100%;height:54px;font-size:17px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;background:var(--c)}
+.sold{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.sold button{flex:none;display:grid;grid-template-columns:40px auto;grid-template-rows:auto auto;gap:0 10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:6px 14px 6px 6px;color:var(--navy)}
+.sold .th{grid-row:span 2;width:40px;aspect-ratio:5/7;border-radius:3px;overflow:hidden;background:var(--well);display:block}
+.sold .th img{width:100%;height:100%;object-fit:cover;display:block}
+.sold b{font-size:14px;line-height:1.25}
+.sold small{font-size:13px;color:var(--slate);font-weight:600}
+.lines .th{width:58px;aspect-ratio:5/7;border-radius:4px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
+.lines .th img{width:100%;height:100%;object-fit:cover;display:block}
+.ban{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:3px;background:#a3392a;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;vertical-align:1px}
+.askh{font-size:15px;font-weight:800;margin:20px 0 0;color:var(--slate)}
+.hint{margin:10px 0 0;font-size:13px;color:var(--slate)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+button.cta{border:0;font-weight:800;cursor:pointer}
+.cta.ghost{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cta.ghost:hover{background:rgb(196 164 106/.18)}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;list-style:none;margin:0;padding:6px;background:#fff;border:1.5px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -14px rgb(20 43 74/.4);max-height:min(70vh,460px);overflow-y:auto}
+.sug li,.oth button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:6px 8px;border-radius:4px;cursor:pointer;text-align:left}
+.sug li[aria-selected=true],.sug li:hover,.oth button:hover{background:var(--ivory)}
+.sug .th,.oth .th{width:36px;aspect-ratio:5/7;border-radius:3px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
+.sug .th img,.oth .th img{width:100%;height:100%;object-fit:cover;display:block}
+.sug b,.oth b{font-size:15px;line-height:1.25;font-weight:700}
+.sug small,.oth small{color:var(--slate);font-size:13px;font-weight:600}
+.sug em,.oth em{font-style:normal;font-weight:800;font-size:14px;grid-row:span 2;white-space:nowrap}
+.sug b,.oth b{grid-column:2;grid-row:1}
+.sug small,.oth small{grid-column:2;grid-row:2}
+.sug em,.oth em{grid-column:3;grid-row:1/3}
+.sug .th,.oth .th{grid-column:1;grid-row:1/3}
+@media(max-width:600px){.bar .in{position:relative}.bar .search{position:static}.sug{left:16px;right:16px;top:calc(100% - 4px)}}
+.sug .more2{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--slate);padding:10px}
+.qx{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.share{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--navy)}
+.share:hover{border-color:var(--gold)}
+.lnk{width:100%;min-height:40px;border-radius:6px;border:1.5px solid var(--line);padding:0 10px;font-size:13px}
+.oh{font-size:16px;font-weight:800;margin:22px 0 6px}
+.oth{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.oth button{width:100%;border:0;background:transparent;color:var(--navy)}
+.deckd{width:min(640px,calc(100vw - 24px))}
+.dk{padding:24px;display:grid;gap:14px}
+.dk h2{font-size:clamp(26px,3.4vw,34px);padding-right:48px}
+.dk .hint{margin:0;font-size:14px}
+#dText{width:100%;min-height:180px;border-radius:6px;border:1.5px solid var(--line);background:#fff;padding:12px;font:15px/1.5 Manrope,system-ui,sans-serif;resize:vertical}
+#dText:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgb(196 164 106/.3)}
+.drow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.drow label{display:grid;gap:5px;font-size:14px;font-weight:700}
+.btn{min-height:50px;padding:0 22px;border-radius:6px;border:0;background:var(--navy);color:var(--ivory);font-weight:800}
+.btn:hover{background:var(--slate)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.dsum{font-size:22px;font-weight:800;line-height:1.2}
+.dsum span{display:block;color:var(--slate);font-size:15px;font-weight:600;margin-top:4px}
+.dl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.dl b{font-weight:700;line-height:1.3}
+.dl em{font-style:normal;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl small{grid-column:2/4;color:var(--slate);font-size:13px;font-weight:600}
+.st{font-size:12px;font-weight:800;padding:2px 8px;border-radius:3px;background:#3f7d55;color:#fff;white-space:nowrap}
+.st.part{background:var(--gold);color:var(--navy)}.st.no{background:#a3392a}
+.dfo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;bottom:-24px;background:var(--ivory);padding:14px 0 4px;border-top:1px solid var(--line)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--navy)}
+.deckb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--beige);font-size:14px;font-weight:600}
+.deckb button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;font-weight:800;font-size:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><nav><a class="logo" href="#all"><img src="brand/logo_ngang.png" alt="HoloVault" width="162" height="36"></a><button type="button" class="bag" data-open-bag>Giỏ hàng <b data-n>0</b></button></nav></div>
+
+<header class="in hero">
+  <div>
+    <h1>Pick your card</h1>
+    <div class="ctas"><a class="cta" href="#all">Xem tất cả thẻ <span aria-hidden="true">↓</span></a><button type="button" class="cta ghost" data-deck>Dán decklist</button></div>
+  </div>
+  <figure class="stage"><div class="fan" id="fan"></div><figcaption id="figc"></figcaption></figure>
+</header>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Tìm tên hoặc mã thẻ" aria-label="Tìm thẻ" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off"><ul class="sug" id="sug" role="listbox" aria-label="Gợi ý" hidden></ul></div>
+  <select id="sort" aria-label="Sắp xếp"><option value="code">Theo mã</option><option value="pd">Giá cao trước</option><option value="pa">Giá thấp trước</option><option value="name">Tên A–Z</option></select>
+  <button type="button" class="bag" data-open-bag>Giỏ <b data-n>0</b></button>
+</div></div>
+
+<main class="in">
+  <section id="feat" hidden>
+    <div class="sh"><h2>Đáng chú ý</h2></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section id="newS" hidden>
+    <div class="sh"><h2>Mới về</h2></div>
+    <div class="strip" id="newL"></div>
+  </section>
+
+  <section id="soldS" hidden>
+    <div class="sh"><h2>Vừa bán</h2></div>
+    <div class="sold" id="soldL"></div>
+  </section>
+
+  <section id="all">
+    <div class="sh"><h2>Tất cả thẻ</h2><span class="count" id="cnt">Đang tải danh sách thẻ…</span></div>
+    <div class="filters">
+      <div class="chips" id="sets" role="group" aria-label="Set"></div>
+      <div class="chips" id="doms" role="group" aria-label="Domain"></div>
+      <div class="chips" id="prs" role="group" aria-label="Khoảng giá"></div>
+      <div class="row">
+        <div class="chips" id="rars" role="group" aria-label="Độ hiếm"></div>
+        <div class="chips">
+          <div class="seg" id="fins" role="group" aria-label="Finish"><button type="button" data-f="" aria-pressed="true">Tất cả</button><button type="button" data-f="Normal" aria-pressed="false">Normal</button><button type="button" data-f="Foil" aria-pressed="false">Foil</button></div>
+          <button type="button" class="chip" id="onlyIn" aria-pressed="false">Chỉ lá còn hàng</button>
+        </div>
+      </div>
+    </div>
+    <div id="list" style="margin-top:22px"></div>
+    <nav class="pager" id="pager" aria-label="Trang"></nav>
+  </section>
+
+  <section id="seenS" hidden>
+    <div class="sh"><h2>Bạn vừa xem</h2></div>
+    <div class="sold" id="seenL"></div>
+  </section>
+</main>
+<footer><div class="in"><img class="flogo" src="brand/logo_day_du.png" alt="HoloVault TCG Shop, est. 2026" width="109" height="120"><span>Giá tham khảo theo TCGplayer Market quy đổi VNĐ. Shop xác nhận lại khi nhận đơn.</span></div></footer>
+
+<div class="dock" id="dock"><span id="dockT"></span><button type="button" data-open-bag>Xem giỏ hàng</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog class="drawer" id="bag" aria-labelledby="bagH">
+  <div class="dh"><h2 id="bagH">Giỏ hàng</h2><button type="button" class="x" id="bagX" aria-label="Đóng">×</button></div>
+  <div class="dbody">
+    <ul class="lines" id="lines"></ul>
+    <div class="deckb"><span>Có sẵn decklist?</span><button type="button" data-deck>Dán decklist</button></div>
+    <div id="askW" hidden><h3 class="askh">Hỏi hàng</h3><ul class="lines" id="askL"></ul></div>
+    <div class="form" id="form">
+      <div class="two">
+        <label>Tên của bạn<input id="cName" autocomplete="name" placeholder="VD: Minh"></label>
+        <label>Điện thoại / Zalo / Facebook<input id="cContact" autocomplete="tel" placeholder="Để shop liên hệ"></label>
+      </div>
+      <label>Ghi chú<input id="cNote" placeholder="Giao hàng, lấy trực tiếp, đổi bản khác nếu hết…"></label>
+    </div>
+    <details id="det"><summary>Xem nội dung đơn sẽ gửi</summary><textarea id="otext" readonly aria-label="Nội dung đơn hàng"></textarea><p class="hint">Nếu nút sao chép không chạy: bấm vào ô trên, chọn tất cả rồi sao chép.</p></details>
+  </div>
+  <div class="dfoot">
+    <div class="total"><span id="sumN">0 thẻ</span><strong id="sumV">0 đ</strong></div>
+    <div class="go"><button type="button" class="primary" id="copy">Sao chép đơn hàng</button><a id="send" href="#" hidden>Mở tin nhắn với shop</a></div>
+    <p id="msg" role="status"></p>
+    <p class="hint" id="hint">Sao chép rồi dán vào tin nhắn gửi shop. Shop sẽ báo lại tồn kho và tổng tiền.</p>
+  </div>
+</dialog>
+
+<dialog class="quick deckd" id="deck" aria-labelledby="deckH">
+  <button type="button" class="x qclose" id="deckX" aria-label="Đóng">×</button>
+  <div class="dk">
+    <h2 id="deckH">Dán decklist</h2>
+    <p class="hint">Mỗi dòng một lá, ví dụ “3 Jinx, Demolitionist” hoặc “Called Shot x2”. Lá còn hàng được cho vào giỏ, lá còn thiếu cho vào phần hỏi hàng.</p>
+    <textarea id="dText" aria-label="Decklist" placeholder="1 Jinx, Loose Cannon&#10;3 Jinx, Demolitionist&#10;2 Called Shot"></textarea>
+    <div class="drow"><label>Chọn bản<select id="dPref"><option value="">Rẻ nhất</option><option value="Foil">Ưu tiên Foil</option><option value="Normal">Ưu tiên Normal</option></select></label><button type="button" class="btn" id="dRun">Kiểm tra kho</button></div>
+    <div id="dRes"></div>
+  </div>
+</dialog>
+
+<dialog class="quick" id="quick" aria-labelledby="qName">
+  <button type="button" class="x qclose" id="quickX" aria-label="Đóng">×</button>
+  <div class="qv" id="qBody"></div>
+</dialog>
+
+<script>
+{
+const SHOP_CONTACT=''; // https://zalo.me/... hoặc https://m.me/... ; để trống thì ẩn nút
+const SHOP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://holovaulttcg.github.io/'; // link chia sẻ từng lá
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=x=>Math.round(x).toLocaleString('vi-VN')+' đ';
+const RAR=['Common','Uncommon','Rare','Epic','Showcase','Promo'];
+const DOM=[['Fury','#c8432f'],['Calm','#3f8f5a'],['Mind','#2f6db5'],['Body','#d98a2b'],['Chaos','#7b4fa6'],['Order','#c9a232']];
+const pic=r=>r.img?`img/${r.sku.split('-')[0]}.jpg`:'';
+function art(r,alt=''){
+  if(r.img)return `<img src="${pic(r)}" alt="${esc(alt)}" loading="lazy" width="300" height="420">`;
+  if(r.sp>=0){const n=Math.floor(r.sp/100),k=r.sp%100;return `<span class="spr" role="img" aria-label="${esc(alt)}" style="background-image:url(sp/${n}.jpg);background-position:${(k%10)/9*100}% ${Math.floor(k/10)/9*100}%"></span>`}
+  return '<span class="no">Chưa có ảnh</span>';
+}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let rows=[],BY={},G={},view=[],page=0,cart=store.get('rb_shop_cart',{}),ask=store.get('rb_shop_ask',[]),more=store.get('rb_shop_more',{}),seen=store.get('rb_shop_seen',[]),updated='',tt=0,cur='',sugI=-1,sugL=[],deckPlan=null;
+const F={set:'',rar:'',fin:'',dom:'',pr:'',only:false},PER=60;
+const PR=[['0-10000','Đến 10k'],['10001-50000','10k – 50k'],['50001-200000','50k – 200k'],['200001-','Trên 200k']];
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const base=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim();
+
+const inCart=()=>Object.entries(cart).filter(([s])=>BY[s]&&BY[s].qty>0);
+const asks=()=>ask.filter(s=>BY[s]&&(!BY[s].qty||more[s]>0));
+function totals(){const it=inCart();return{it,n:it.reduce((a,[,q])=>a+q,0),v:it.reduce((a,[s,q])=>a+BY[s].price*q,0),a:asks().length}}
+function badge(){
+  const {n,v,a}=totals();
+  for(const b of document.querySelectorAll('[data-n]'))b.textContent=n+a;
+  $('dockT').textContent=[n?`${n} thẻ · ${vnd(v)}`:'',a?`hỏi ${a} lá`:''].filter(Boolean).join(' · ');
+  $('dock').classList.toggle('on',(n+a)>0&&!$('bag').open);
+}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)}
+function ctl(r,big){
+  if(!r.qty){const on=ask.includes(r.sku);return `<button type="button" class="ask" data-ask="${esc(r.sku)}" aria-pressed="${on}">${on?'Đã thêm hỏi':'Hỏi hàng'}</button>`}
+  const q=cart[r.sku]||0;
+  return q?`<div class="step"><button type="button" data-d="-1" data-s="${esc(r.sku)}" aria-label="Bớt 1">−</button><span>${q}</span><button type="button" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm 1"${q>=r.qty?' disabled':''}>+</button></div>`
+   :`<button type="button" class="plus" data-d="1" data-s="${esc(r.sku)}" aria-label="Thêm ${esc(r.name)} vào giỏ">${big?'Thêm vào giỏ':'+'}</button>`;
+}
+function card(r){
+  const out=!r.qty;
+  return `<article class="card${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}">${art(r)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}${out?'<span class="low">Hết hàng</span>':r.qty<=2?`<span class="low">Còn ${r.qty}</span>`:''}</button><div class="meta"><small>${esc(r.code)} · ${esc(r.rarity)}${tag(r)}</small><b>${esc(r.name)}</b></div><div class="buy"><strong>${vnd(r.price)}<span>${out?'Giá tham khảo':`Còn ${r.qty} lá`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
+}
+function refresh(sku){
+  const r=BY[sku];
+  for(const el of document.querySelectorAll(`[data-ctl="${CSS.escape(sku)}"]`))el.innerHTML=ctl(r,el.classList.contains('addw'));
+  for(const el of document.querySelectorAll(`[data-card="${CSS.escape(sku)}"]`))el.classList.toggle('on',!!cart[sku]);
+}
+function setQty(sku,q){
+  const r=BY[sku];if(!r)return;const was=cart[sku]||0;q=Math.max(0,Math.min(r.qty,q));
+  if(q)cart[sku]=q;else delete cart[sku];store.set('rb_shop_cart',cart);
+  refresh(sku);badge();if($('bag').open)drawBag();
+  if(q>was&&!$('bag').open)toast(`Đã thêm ${r.name} vào giỏ`);
+}
+function toggleAsk(sku){
+  const r=BY[sku];if(!r)return;const on=ask.includes(sku);
+  ask=on?ask.filter(s=>s!==sku):[...ask,sku];if(on){delete more[sku];store.set('rb_shop_more',more)}store.set('rb_shop_ask',ask);
+  refresh(sku);badge();if($('bag').open)drawBag();
+  if(!on&&!$('bag').open)toast(`Đã thêm ${r.name} vào danh sách hỏi hàng`);
+}
+function chips(el,vals,key,all){
+  el.innerHTML=[['',all],...vals].map(([v,l,c])=>`<button type="button" class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${F[key]===v}">${c?`<span class="dot" style="--c:${c}"></span>`:''}${esc(l)}</button>`).join('');
+}
+function filter(){
+  const q=norm($('q').value),so=$('sort').value;
+  const [lo,hi]=F.pr?F.pr.split('-').map(x=>x===''?Infinity:Number(x)):[0,Infinity];
+  view=rows.filter(r=>(!F.only||r.qty>0)&&(!F.set||r.set===F.set)&&(!F.rar||r.rarity===F.rar)&&(!F.fin||r.finish===F.fin)&&(!F.dom||String(r.domain).split(';').includes(F.dom))&&r.price>=lo&&r.price<=hi&&(!q||r.n.includes(q)||r.c.includes(q)));
+  const k={code:r=>r.code,name:r=>r.name,pd:r=>-r.price,pa:r=>r.price}[so];
+  view.sort((a,b)=>{const s=(b.qty>0)-(a.qty>0);if(s)return s;const x=k(a),y=k(b);return x>y?1:x<y?-1:(a.code>b.code?1:-1)});
+  page=0;
+  $('list').innerHTML=view.length?'<div class="grid" id="grid"></div>':'<div class="empty"><b>Không tìm thấy thẻ nào</b>Thử tên khác hoặc bỏ bớt bộ lọc.</div>';
+  const inn=view.filter(r=>r.qty>0).length,out=view.length-inn;
+  $('cnt').textContent=`${inn.toLocaleString('vi-VN')} mã còn hàng${out?` · ${out.toLocaleString('vi-VN')} mã hết hàng`:''}`;
+  draw();
+}
+function draw(){
+  const g=$('grid'),n=Math.ceil(view.length/PER);
+  if(!g){$('pager').innerHTML='';return}
+  page=Math.max(0,Math.min(page,n-1));
+  g.innerHTML=view.slice(page*PER,page*PER+PER).map(card).join('');
+  if(n<2){$('pager').innerHTML='';return}
+  const want=new Set([0,n-1,page-1,page,page+1].filter(i=>i>=0&&i<n));
+  let last=-1,h=`<button type="button" data-pg="${page-1}" aria-label="Trang trước"${page?'':' disabled'}>‹</button>`;
+  for(const i of [...want].sort((a,b)=>a-b)){if(i-last>1)h+='<span>…</span>';h+=`<button type="button" data-pg="${i}"${i===page?' aria-current="page"':''}>${i+1}</button>`;last=i}
+  $('pager').innerHTML=h+`<button type="button" data-pg="${page+1}" aria-label="Trang sau"${page<n-1?'':' disabled'}>›</button>`;
+}
+function orderText(){
+  const {n,v,it}=totals(),A=asks();
+  const L=it.map(([s,q])=>{const r=BY[s];return `${q} x ${r.name} · ${r.code} · ${r.finish} · ${vnd(r.price)}${q>1?' = '+vnd(r.price*q):''} [${s}]`});
+  const note=$('cNote').value.trim();
+  return [it.length?'ĐƠN HÀNG HOLOVAULT':'HỎI HÀNG HOLOVAULT',`Khách: ${$('cName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('cContact').value.trim()||'(chưa điền)'}`,...(note?[`Ghi chú: ${note}`]:[]),
+    ...(it.length?['',...L,'',`Tổng: ${n} thẻ · ${vnd(v)}`]:[]),
+    ...(A.length?['','Hỏi hàng (đang hết / còn thiếu):',...A.map(s=>{const r=BY[s];return `? ${more[s]?more[s]+' x ':''}${r.name} · ${r.code} · ${r.finish} [${s}]`})]:[]),
+    `(Giá theo bảng ngày ${updated.slice(0,10)}, shop xác nhận lại tồn kho)`].join('\n');
+}
+const tag=r=>r.ban?`<span class="ban" title="${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}">${r.ban==='std'?'Banned':'Banned 2v2'}</span>`:'';
+const th=r=>`<span class="th">${art(r)}</span>`;
+function drawBag(){
+  const {n,v,it}=totals(),A=asks();
+  $('lines').innerHTML=it.length?it.map(([s,q])=>{const r=BY[s];return `<li>${th(r)}<span><span class="nm">${esc(r.name)}</span><br><span class="mt">${esc(r.code)} · ${esc(r.finish)} · ${vnd(r.price)}${tag(r)}</span></span><span class="tt">${vnd(r.price*q)}</span><span class="ctl"><button type="button" class="rm" data-rm="${esc(s)}">Bỏ</button><span data-ctl="${esc(s)}">${ctl(r)}</span></span></li>`}).join('')
+    :(A.length?'':'<li class="nobag" style="display:block"><b>Giỏ hàng đang trống</b>Bấm dấu + ở các lá bạn muốn mua.</li>');
+  $('askW').hidden=!A.length;
+  $('askL').innerHTML=A.map(s=>{const r=BY[s];return `<li>${th(r)}<span><span class="nm">${esc(r.name)}</span><br><span class="mt">${esc(r.code)} · ${esc(r.finish)}${more[s]?` · cần thêm ${more[s]} lá`:''}</span></span><span class="tt"></span><span class="ctl"><button type="button" class="rm" data-ask="${esc(s)}">Bỏ</button></span></li>`}).join('');
+  const any=it.length||A.length;
+  $('form').hidden=$('det').hidden=!any;$('sumN').textContent=`${n} thẻ`;$('sumV').textContent=vnd(v);
+  $('otext').value=any?orderText():'';$('copy').disabled=!any;$('copy').textContent=it.length?'Sao chép đơn hàng':'Sao chép tin hỏi hàng';
+}
+function quick(sku){
+  const r=BY[sku];if(!r)return;
+  $('qBody').innerHTML=`<div class="pic">${art(r,r.name)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}</div><div><span class="k">${esc(r.code)} · ${esc(r.set)}${tag(r)}</span><h2 id="qName">${esc(r.name)}</h2><dl><dt>Finish</dt><dd>${esc(r.finish)}</dd><dt>Độ hiếm</dt><dd>${esc(r.rarity)}</dd>${r.type?`<dt>Loại</dt><dd>${esc(r.type)}</dd>`:''}${r.domain&&r.domain!=='None'?`<dt>Domain</dt><dd>${esc(r.domain.replace(/;/g,', '))}</dd>`:''}${r.ban?`<dt>Thi đấu</dt><dd>${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}</dd>`:''}<dt>Còn</dt><dd>${r.qty?r.qty+' lá':'Hết hàng'}</dd></dl><div class="price">${vnd(r.price)}</div><div class="addw" data-ctl="${esc(r.sku)}">${ctl(r,1)}</div><div class="qx"><button type="button" class="share" data-share="${esc(r.sku)}">Sao chép link lá này</button><input class="lnk" id="lnk" readonly aria-label="Link lá này" hidden></div>${others(r)}</div>`;
+  $('quick').scrollTop=0;cur=sku;
+  seen=[sku,...seen.filter(x=>x!==sku)].slice(0,12);store.set('rb_shop_seen',seen);drawSeen();
+  if(location.hash!=='#c-'+sku)try{location.replace('#c-'+sku)}catch(e){}
+  open('quick');
+}
+function others(r){
+  const o=(G[r.b]||[]).filter(x=>x!==r).sort((a,b)=>(b.qty>0)-(a.qty>0)||a.price-b.price).slice(0,10);
+  if(!o.length)return '';
+  return `<h3 class="oh">Các bản khác</h3><ul class="oth">${o.map(x=>`<li><button type="button" data-z="${esc(x.sku)}">${th(x)}<b>${esc(x.name)}</b><small>${esc(x.code)} · ${esc(x.finish)} · ${x.qty?`còn ${x.qty}`:'hết hàng'}</small><em>${vnd(x.price)}</em></button></li>`).join('')}</ul>`;
+}
+function drawSeen(){
+  const l=seen.map(s=>BY[s]).filter(Boolean);
+  $('seenL').innerHTML=l.map(r=>`<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · ${r.qty?vnd(r.price):'hết hàng'}</small></button>`).join('');
+  $('seenS').hidden=!l.length;
+}
+function route(){
+  const m=location.hash.match(/^#c-(\d+-[fn])$/i);if(!m)return;
+  const s=m[1].toUpperCase();if(BY[s]&&!($('quick').open&&cur===s))quick(s);
+}
+async function share(sku){
+  const u=SHOP_URL+'#c-'+sku;
+  try{await navigator.clipboard.writeText(u);toast('Đã sao chép link, gửi cho bạn bè hoặc shop nhé')}
+  catch(e){const i=$('lnk');i.value=u;i.hidden=false;i.focus();i.select()}
+}
+/* ---- gợi ý tìm kiếm ---- */
+function suggest(){
+  const q=norm($('q').value);
+  if(!q){closeSug();return}
+  const word=r=>(' '+r.n).includes(' '+q)||r.c.startsWith(q);
+  const m=rows.filter(r=>r.n.includes(q)||r.c.includes(q));
+  m.sort((a,b)=>(b.qty>0)-(a.qty>0)||(b.n.startsWith(q)||b.c.startsWith(q))-(a.n.startsWith(q)||a.c.startsWith(q))||word(b)-word(a)||(a.name!==a.base)-(b.name!==b.base)||(a.code>b.code?1:a.code<b.code?-1:0));
+  sugL=m.slice(0,6);sugI=-1;
+  if(!m.length){$('sug').innerHTML='<li class="more2" aria-disabled="true">Không có lá nào khớp</li>'}
+  else $('sug').innerHTML=sugL.map((r,i)=>`<li role="option" id="sg${i}" data-sg="${i}" aria-selected="false">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.code)} · ${esc(r.finish)} · ${r.qty?`còn ${r.qty}`:'hết hàng'}</small><em>${vnd(r.price)}</em></li>`).join('')+(m.length>6?`<li class="more2" data-sg="all">Xem tất cả ${m.length.toLocaleString('vi-VN')} kết quả</li>`:'');
+  $('sug').hidden=false;$('q').setAttribute('aria-expanded','true');$('q').removeAttribute('aria-activedescendant');
+}
+function closeSug(){$('sug').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant');sugI=-1}
+function pickSug(v){
+  closeSug();
+  if(v==='all'||v===undefined){$('q').blur();$('all').scrollIntoView({block:'start'});return}
+  const r=sugL[Number(v)];if(r)quick(r.sku);
+}
+/* ---- decklist ---- */
+const HEAD=/^(legend|champion|chosen champion|main ?deck|main|deck|battlefields?|runes?|rune deck|sideboard|side ?deck|signature( cards?)?|units?|spells?|gears?)$/i;
+function findCard(t){
+  const cm=t.match(/\b([a-z]{2,3})[-\s]?(\d{3}[a-z]?)\b/i);
+  if(cm){const code=(cm[1]+'-'+cm[2]).toLowerCase(),r=rows.find(x=>x.code.toLowerCase()===code);if(r)return {b:r.b}}
+  const n=norm(t.replace(/\b(foil|normal)\b/ig,''));if(!n)return null;
+  if(G[n])return {b:n};
+  const keys=Object.keys(G),st=keys.filter(k=>k.startsWith(n+' ')),ct=st.length?st:keys.filter(k=>k.includes(n));
+  if(ct.length===1)return {b:ct[0]};
+  return {miss:t,sug:ct.slice(0,3).map(k=>base(G[k][0].name))};
+}
+function parseDeck(txt){
+  const want=new Map(),bad=[];
+  for(let ln of txt.split(/\r?\n/)){
+    ln=ln.replace(/^[-*•·\s]+/,'').trim();if(!ln||ln.startsWith('#')||ln.startsWith('//'))continue;
+    const h=ln.match(/^([a-z ]+?)\s*(\(\d+\))?\s*:\s*(.*)$/i);
+    if(h&&HEAD.test(h[1].trim())){ln=h[3].trim();if(!ln)continue}
+    else if(HEAD.test(ln.replace(/\s*\(\d+\)\s*$/,'').trim()))continue;
+    let q=1,m;
+    if(m=ln.match(/^(\d+)\s*[x×]?\s+(.+)$/i)){q=+m[1];ln=m[2]}
+    else if(m=ln.match(/^(.+?)\s*(?:[x×]\s*(\d+)|\((\d+)\))$/i)){q=+(m[2]||m[3]);ln=m[1]}
+    if(!q)continue;
+    const f=findCard(ln.trim());
+    if(!f||!f.b){bad.push(f||{miss:ln,sug:[]});continue}
+    want.set(f.b,(want.get(f.b)||0)+q);
+  }
+  return {want,bad};
+}
+function runDeck(){
+  const txt=$('dText').value;store.set('rb_shop_deck',txt);
+  if(!txt.trim()){$('dRes').innerHTML='';deckPlan=null;return}
+  const {want,bad}=parseDeck(txt),pref=$('dPref').value;
+  const alt=r=>r.name!==r.base;
+  const ord=(a,b)=>pref?((a.finish!==pref)-(b.finish!==pref)||alt(a)-alt(b)||a.price-b.price):(a.price-b.price||alt(a)-alt(b)||(a.finish!=='Normal')-(b.finish!=='Normal'));
+  const lines=[];let got=0,need=0,val=0;
+  for(const [b,q] of want){
+    const cs=G[b].slice().sort(ord);let left=q;const take=[];
+    for(const r of cs){if(!left)break;const av=r.qty-(cart[r.sku]||0);if(av<=0)continue;const t=Math.min(av,left);take.push([r,t]);left-=t;val+=t*r.price}
+    got+=q-left;need+=q;
+    lines.push({q,take,left,ask:cs[0],name:cs[0].base});
+  }
+  deckPlan=lines;
+  const row=l=>{
+    const st=!l.left?'<span class="st">Đủ</span>':l.left<l.q?`<span class="st part">Thiếu ${l.left}</span>`:'<span class="st no">Hết hàng</span>';
+    const d=l.take.map(([r,t])=>`${t} ${r.finish}${r.name!==r.base?' '+esc(r.name.slice(r.base.length).trim()):''}`).join(' · ');
+    return `<li>${st}<b>${l.q} × ${esc(l.name)}</b><em>${l.take.length?vnd(l.take.reduce((a,[r,t])=>a+r.price*t,0)):''}</em>${d?`<small>Có: ${d}</small>`:''}</li>`;
+  };
+  const miss=need-got;
+  $('dRes').innerHTML=`<p class="dsum">Có ${got}/${need} lá${got?` · ${vnd(val)}`:''}<span>${miss?`Còn thiếu ${miss} lá`:need?'Đủ cả bộ':''}${bad.length?`${miss?' · ':''}${bad.length} dòng không nhận ra`:''}</span></p>
+  <ul class="dl">${lines.map(row).join('')}${bad.map(x=>`<li><span class="st no">?</span><b>${esc(x.miss)}</b><em></em><small>Không tìm thấy lá này${x.sug&&x.sug.length?`. Có phải: ${x.sug.map(esc).join(' / ')}?`:''}</small></li>`).join('')}</ul>
+  ${need?`<div class="dfo"><label class="chk"><input type="checkbox" id="dAsk"${miss?' checked':' disabled'}> Thêm lá còn thiếu vào phần hỏi hàng</label><button type="button" class="btn" id="dAdd"${got||miss?'':' disabled'}>${got?`Thêm ${got} lá vào giỏ`:'Gửi phần thiếu vào hỏi hàng'}</button></div>`:''}`;
+}
+function applyDeck(){
+  if(!deckPlan)return;
+  const withAsk=$('dAsk')&&$('dAsk').checked;let n=0,a=0;
+  for(const l of deckPlan){
+    for(const [r,t] of l.take){cart[r.sku]=Math.min(r.qty,(cart[r.sku]||0)+t);n+=t;refresh(r.sku)}
+    if(withAsk&&l.left){const s=l.ask.sku;if(!ask.includes(s))ask.push(s);more[s]=(more[s]||0)+l.left;a+=l.left;refresh(s)}
+  }
+  store.set('rb_shop_cart',cart);store.set('rb_shop_ask',ask);store.set('rb_shop_more',more);
+  deckPlan=null;$('dRes').innerHTML='';shut('deck');drawBag();open('bag');badge();
+  toast(`Đã thêm ${n} lá vào giỏ${a?`, hỏi thêm ${a} lá`:''}`);
+}
+function open(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute('open','')}badge()}
+function shut(id){const d=$(id);d.close?d.close():d.removeAttribute('open');badge()}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const b=t.closest('[data-d]');if(b){const s=b.dataset.s;setQty(s,(cart[s]||0)+Number(b.dataset.d));return}
+  const a=t.closest('[data-ask]');if(a){toggleAsk(a.dataset.ask);return}
+  const rm=t.closest('[data-rm]');if(rm){setQty(rm.dataset.rm,0);return}
+  const sh=t.closest('[data-share]');if(sh){share(sh.dataset.share);return}
+  if(t.closest('[data-deck]')){$('dText').value=store.get('rb_shop_deck','');if($('dText').value.trim())runDeck();open('deck');$('dText').focus();return}
+  const z=t.closest('[data-z]');if(z){quick(z.dataset.z);return}
+  const c=t.closest('.chip[data-k]');if(c){F[c.dataset.k]=c.dataset.v;for(const x of c.parentNode.children)x.setAttribute('aria-pressed',x===c);filter();return}
+  if(t.closest('#onlyIn')){F.only=!F.only;$('onlyIn').setAttribute('aria-pressed',F.only);filter();return}
+  const f=t.closest('#fins button');if(f){F.fin=f.dataset.f;for(const x of f.parentNode.children)x.setAttribute('aria-pressed',x===f);filter();return}
+  if(t.closest('[data-open-bag]')){drawBag();open('bag')}
+});
+$('q').addEventListener('input',()=>{filter();suggest()});$('sort').addEventListener('change',filter);
+$('q').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSug();return}
+  if(e.key==='Enter'){e.preventDefault();pickSug(sugI>=0&&!$('sug').hidden?String(sugI):'all');return}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&sugL.length&&!$('sug').hidden){
+    e.preventDefault();const L=sugL.length;sugI=e.key==='ArrowDown'?(sugI+1>=L?-1:sugI+1):(sugI-1<-1?L-1:sugI-1);
+    for(const li of $('sug').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',li.id==='sg'+sugI);
+    if(sugI>=0){$('q').setAttribute('aria-activedescendant','sg'+sugI);$('sg'+sugI).scrollIntoView({block:'nearest'})}else $('q').removeAttribute('aria-activedescendant');
+  }
+});
+$('q').addEventListener('focus',()=>{if($('q').value.trim())suggest()});
+$('q').addEventListener('blur',()=>setTimeout(closeSug,150));
+$('sug').addEventListener('pointerdown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const li=e.target.closest('[data-sg]');if(li)pickSug(li.dataset.sg)});
+$('dRun').addEventListener('click',runDeck);$('dPref').addEventListener('change',()=>{if(deckPlan||$('dRes').innerHTML)runDeck()});
+$('dText').addEventListener('input',()=>store.set('rb_shop_deck',$('dText').value));
+$('dRes').addEventListener('click',e=>{if(e.target.closest('#dAdd'))applyDeck()});
+$('deckX').addEventListener('click',()=>shut('deck'));
+addEventListener('hashchange',route);
+$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=Number(b.dataset.pg);draw();$('all').scrollIntoView({block:'start'})});
+$('bagX').addEventListener('click',()=>shut('bag'));$('quickX').addEventListener('click',()=>shut('quick'));
+for(const id of['bag','quick','deck']){$(id).addEventListener('click',e=>{if(e.target===$(id))shut(id)});$(id).addEventListener('close',badge)}
+$('quick').addEventListener('close',()=>{cur='';if(/^#c-/i.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+for(const id of['cName','cContact','cNote']){$(id).value=store.get('rb_shop_'+id,'');$(id).addEventListener('input',()=>{store.set('rb_shop_'+id,$(id).value);$(id).removeAttribute('aria-invalid');if(inCart().length||asks().length)$('otext').value=orderText()})}
+$('copy').addEventListener('click',async()=>{
+  const miss=['cName','cContact'].filter(id=>!$(id).value.trim());
+  if(miss.length){$('msg').className='err';$('msg').textContent='Bạn điền tên và cách liên hệ để shop gọi lại nhé.';for(const id of miss)$(id).setAttribute('aria-invalid','true');$(miss[0]).focus();return}
+  const t=orderText();$('otext').value=t;$('msg').className='';
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Đã sao chép. Dán vào tin nhắn gửi shop là xong.'}
+  catch(e){$('det').open=true;$('otext').focus();$('otext').select();$('msg').textContent='Không tự sao chép được. Nội dung đã được chọn sẵn, bạn bấm sao chép nhé.'}
+});
+if(/^https:\/\//.test(SHOP_CONTACT)){$('send').href=SHOP_CONTACT;$('send').hidden=false}
+
+fetch('stock.json').then(r=>r.json()).then(d=>{
+  rows=d.rows.map(a=>Object.fromEntries(d.cols.map((c,i)=>[c,a[i]])));updated=d.updated||'';
+  for(const r of rows){r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
+  BY=Object.fromEntries(rows.map(r=>[r.sku,r]));
+  for(const [s,q] of Object.entries(cart)){if(!BY[s]||!BY[s].qty)delete cart[s];else if(q>BY[s].qty)cart[s]=BY[s].qty}store.set('rb_shop_cart',cart);
+  ask=asks();store.set('rb_shop_ask',ask);for(const s in more)if(!ask.includes(s))delete more[s];store.set('rb_shop_more',more);
+  const uniq=k=>[...new Set(rows.map(r=>r[k]))];
+  chips($('sets'),uniq('set').sort().map(s=>[s,s]),'set','Mọi set');
+  chips($('doms'),DOM.map(([n,c])=>[n,n,c]),'dom','Mọi domain');
+  chips($('prs'),PR,'pr','Mọi giá');
+  chips($('rars'),uniq('rarity').sort((a,b)=>RAR.indexOf(a)-RAR.indexOf(b)).map(s=>[s,s]),'rar','Mọi độ hiếm');
+  const stock=rows.filter(r=>r.qty>0);
+  const top=stock.filter(r=>r.img).sort((a,b)=>b.price-a.price);
+  const fan=[top[1],top[0],top[2]].filter(Boolean);
+  $('fan').innerHTML=fan.map((r,i)=>`<button type="button" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}" style="--x:${[-62,0,62][i]}%;--r:${[-9,0,9][i]}deg;z-index:${[1,2,1][i]}"><img src="${pic(r)}" alt=""></button>`).join('');
+  if(top[0])$('figc').textContent=`${top[0].name} · ${vnd(top[0].price)}`;
+  $('strip').innerHTML=top.slice(0,12).map(card).join('');$('feat').hidden=top.length<4;
+  fetch('trending.json').then(r=>r.ok?r.json():null).then(t=>{
+    const hot=(t&&t.top||[]).filter(x=>BY[x.sku]&&BY[x.sku].qty>0).slice(0,12);
+    if(hot.length<4)return;
+    $('strip').innerHTML=hot.map(x=>card(BY[x.sku])).join('');$('feat').hidden=false;
+  }).catch(()=>{});
+  const nw=(d.new||[]).map(s=>BY[s]).filter(r=>r&&r.qty>0);
+  $('newL').innerHTML=nw.map(card).join('');$('newS').hidden=nw.length<4;
+  const sd=(d.sold||[]).filter(x=>BY[x.sku]);
+  $('soldL').innerHTML=sd.map(x=>{const r=BY[x.sku];return `<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · vừa bán ${x.qty} lá</small></button>`}).join('');
+  $('soldS').hidden=!sd.length;
+  badge();filter();drawSeen();route();
+}).catch(()=>{$('cnt').textContent='Không tải được danh sách thẻ. Bạn thử tải lại trang.'});
+}
+</script>
+</body>
+</html>
