@@ -431,8 +431,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
         <label>Tên của bạn<input id="cName" autocomplete="name" placeholder="VD: Minh"></label>
         <label>Điện thoại / Zalo / Facebook<input id="cContact" autocomplete="tel" placeholder="Để shop liên hệ"></label>
       </div>
-      <label>Nhận hàng<select id="cDl"><option value="ship">Giao hàng tận nơi</option><option value="pickup">Lấy trực tiếp tại shop</option></select></label>
-      <label>Ghi chú<input id="cNote" placeholder="Địa chỉ giao hàng, đổi bản khác nếu hết…"></label>
+      <label>Ghi chú<input id="cNote" placeholder="Giao hàng, lấy trực tiếp, đổi bản khác nếu hết…"></label>
     </div>
     <details id="det"><summary>Xem nội dung đơn sẽ gửi</summary><textarea id="otext" readonly aria-label="Nội dung đơn hàng"></textarea><p class="hint">Nếu nút sao chép không chạy: bấm vào ô trên, chọn tất cả rồi sao chép.</p></details>
   </div>
@@ -629,8 +628,8 @@ function orderText(){
   const L=it.map(([s,q])=>{const r=BY[s];return `${q} x ${r.name} · ${r.code} · ${r.finish} · ${vnd(r.price)}${q>1?' = '+vnd(r.price*q):''} [${s}]`});
   const note=$('cNote').value.trim();
   const shipL=DL==='pickup'?'Không tính (lấy trực tiếp)':ship?vnd(ship):`Miễn phí (đơn từ ${vnd(CFG.free_ship)})`;
-  return [it.length?'ĐƠN HÀNG HOLOVAULT':'HỎI HÀNG HOLOVAULT',`Khách: ${$('cName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('cContact').value.trim()||'(chưa điền)'}`,...(it.length?[`Nhận hàng: ${DL==='pickup'?'Lấy trực tiếp tại shop':'Giao hàng'}`]:[]),...(note?[`Ghi chú: ${note}`]:[]),
-    ...(it.length?['',...L,'',...(disc?[`Tạm tính: ${vnd(gross)}`,`${pk.name}: ${g} x ${pk.n} lá = ${vnd(g*pk.price)} (giảm ${vnd(disc)})`]:[]),`Tiền hàng: ${vnd(v)}`,...(CFG.ship?[`Phí ship: ${shipL}`]:[]),`Tổng: ${n} thẻ · ${vnd(pay)}`]:[]),
+  return [it.length?'ĐƠN HÀNG HOLOVAULT':'HỎI HÀNG HOLOVAULT',`Khách: ${$('cName').value.trim()||'(chưa điền tên)'}`,`Liên hệ: ${$('cContact').value.trim()||'(chưa điền)'}`,...(it.length&&CFG.ship?[`Nhận hàng: ${DL==='pickup'?'Lấy trực tiếp tại shop':'Giao hàng'}`]:[]),...(note?[`Ghi chú: ${note}`]:[]),
+    ...(it.length?['',...L,'',...(disc?[`Tạm tính: ${vnd(gross)}`,`${pk.name}: ${g} x ${pk.n} lá = ${vnd(g*pk.price)} (giảm ${vnd(disc)})`]:[]),...(CFG.ship||disc?[`Tiền hàng: ${vnd(v)}`]:[]),...(CFG.ship?[`Phí ship: ${shipL}`]:[]),`Tổng: ${n} thẻ · ${vnd(pay)}`]:[]),
     ...(A.length?['','Hỏi hàng (đang hết / còn thiếu):',...A.map(s=>{const r=BY[s];return `? ${more[s]?more[s]+' x ':''}${r.name} · ${r.code} · ${r.finish} [${s}]`})]:[]),
     `(Giá theo bảng ngày ${updated.slice(0,10)}, shop xác nhận lại tồn kho)`].join('\n');
 }
@@ -871,7 +870,6 @@ $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if
 $('bagX').addEventListener('click',()=>shut('bag'));$('quickX').addEventListener('click',()=>shut('quick'));
 for(const id of['bag','quick','deck','favD','zoom','sell']){$(id).addEventListener('click',e=>{if(e.target===$(id))shut(id)});$(id).addEventListener('close',badge)}
 $('quick').addEventListener('close',()=>{cur='';if(/^#c-/i.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
-$('cDl').addEventListener('change',()=>{DL=$('cDl').value;store.set('rb_shop_dl',DL);badge();drawBag()});
 for(const id of['cName','cContact','cNote']){$(id).value=store.get('rb_shop_'+id,'');$(id).addEventListener('input',()=>{store.set('rb_shop_'+id,$(id).value);$(id).removeAttribute('aria-invalid');if(inCart().length||asks().length)$('otext').value=orderText()})}
 $('copy').addEventListener('click',async()=>{
   const miss=['cName','cContact'].filter(id=>!$(id).value.trim());
@@ -886,7 +884,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   rows=d.rows.map(a=>Object.fromEntries(d.cols.map((c,i)=>[c,a[i]])));updated=d.updated||'';
   if(d.cfg)CFG=d.cfg;const PK=CFG.pick;
   for(const r of rows)r.pk=!!PK&&r.finish===PK.finish&&PK.rarity.includes(r.rarity)&&!r.was&&r.price<=PK.max_price;
-  $('pkIn').hidden=!PK||!rows.some(r=>r.pk&&r.qty>0);$('cDl').value=DL;
+  $('pkIn').hidden=!PK||!rows.some(r=>r.pk&&r.qty>0);
   for(const r of rows){const x=INFO[r.sku.split('-')[0]]||[];r.cost=x[0]??null;r.pw=x[1]??null;r.might=x[2]??null;r.tags=String(x[3]||'').split(';').filter(t=>t&&t!=='None');r.text=x[4]||'';r.tv=VI[r.sku.split('-')[0]]||'';r.tn=norm(r.text+' '+r.tv);r.base=base(r.name);r.n=norm(r.name);r.b=norm(r.base);r.c=norm(r.code);(G[r.b]=G[r.b]||[]).push(r)}
   const tnow=Date.now();
   for(const [k,l] of Object.entries(d.holds||{})){const r=rows.find(x=>x.sku===k);if(!r)continue;const h=l.reduce((a,[q,e])=>a+(Date.parse(e)>tnow?q:0),0);r.held=Math.min(h,r.qty);r.qty-=r.held}
