@@ -845,7 +845,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   const tnow=Date.now();
   for(const [k,l] of Object.entries(d.holds||{})){const r=rows.find(x=>x.sku===k);if(!r)continue;const h=l.reduce((a,[q,e])=>a+(Date.parse(e)>tnow?q:0),0);r.held=Math.min(h,r.qty);r.qty-=r.held}
   BY=Object.fromEntries(rows.map(r=>[r.sku,r]));
-  for(const c of d.combos||[]){const k='COMBO-'+c.id;BY[k]={sku:k,combo:1,code:'Combo',name:c.name,desc:c.desc,n:c.n,finish:`${c.n} lá ${c.finish.toLowerCase()}`,price:c.price,was:c.was,qty:c.avail,sample:c.sample||[],rarity:'',set:'',type:'',domain:'',tags:[],text:''}}
+  for(const c of d.combos||[]){const k='COMBO-'+c.id;BY[k]={sku:k,combo:1,code:'Combo',name:c.name,desc:c.desc,n:c.n,finish:c.label||`${c.n} lá ${c.finish.toLowerCase()}`,price:c.price,was:c.was,qty:c.avail,sample:c.sample||[],rarity:'',set:'',type:'',domain:'',tags:[],text:''}}
   const cl=Object.values(BY).filter(r=>r.combo&&r.qty>0);$('comboL').innerHTML=cl.map(comboCard).join('');$('comboS').hidden=!cl.length;
   for(const [s,q] of Object.entries(cart)){if(!BY[s]||!BY[s].qty)delete cart[s];else if(q>BY[s].qty)cart[s]=BY[s].qty}store.set('rb_shop_cart',cart);
   ask=asks();store.set('rb_shop_ask',ask);for(const s in more)if(!ask.includes(s))delete more[s];store.set('rb_shop_more',more);
