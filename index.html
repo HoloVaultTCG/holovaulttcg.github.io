@@ -398,6 +398,16 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 @media(max-width:600px){#sell .two{grid-template-columns:1fr}}
 .was{display:inline;margin-right:6px;color:var(--slate);font-weight:600;font-size:.8em;text-decoration:line-through}
 .buy strong .was{display:inline;font-size:13px}
+.card{position:relative}
+.card>.buy{position:absolute;z-index:3;left:10px;right:10px;top:10px;aspect-ratio:5/7;margin:0;padding:12px;border-radius:6px;align-content:flex-end;align-items:flex-end;color:var(--ivory);background:linear-gradient(180deg,rgb(20 43 74/0) 38%,rgb(20 43 74/.94) 74%);opacity:0;pointer-events:none;transition:opacity .2s}
+.card>.buy strong{color:var(--ivory)!important}.card>.buy strong span,.card>.buy .was{color:var(--beige)}
+.card>.buy .plus,.card>.buy .step{background:var(--gold);color:var(--navy)}.card>.buy .ask{background:var(--ivory)}
+.card .saleb,.li .pr{transition:opacity .2s}.card .saleb{opacity:0}.li .pr{opacity:0}
+.card:focus-within>.buy,.card.peek>.buy,.card:focus-within .saleb,.card.peek .saleb,.li:focus-within .pr,.li.peek .pr{opacity:1}
+.card:focus-within>.buy button,.card.peek>.buy button{pointer-events:auto}
+@media(hover:hover){.card:hover>.buy,.card:hover .saleb,.li:hover .pr{opacity:1}.card:hover>.buy button{pointer-events:auto}}
+@media(max-width:600px){.card>.buy{left:8px;right:8px;top:8px;padding:10px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.card>.buy,.card .saleb,.li .pr{transition:none}}
 .saleb{position:absolute;bottom:10px;left:10px;background:#a8322a;color:#fff;font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px}
 .st.need{background:#a8322a;color:#fff}
 .wantl{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -658,7 +668,7 @@ var EN_X={
 'lá':'cards','thẻ':'cards','mã':'items','năng lượng':'energy','và':'and','bất kỳ':'any','tiết kiệm':'save','Còn':'Left','túi':'bags','hết hàng':'sold out','Thêm':'Add','vào giỏ':'to cart','Thêm vào giỏ':'Add to cart','Xem thẻ còn hàng':'Browse cards in stock','Dán decklist để kiểm tra kho':'Paste a decklist to check stock','Giá theo TCGplayer, cập nhật mỗi sáng.':'Priced from TCGplayer, updated every morning.','Thêm bộ lọc':'More filters','Cách đặt':'How to order','Tới danh sách thẻ':'Skip to the card list','Thêm thẻ vào giỏ, bấm “Sao chép đơn hàng” rồi dán vào tin nhắn gửi shop. Shop sẽ báo lại tồn kho và tổng tiền.':'Add cards to your cart, tap “Copy order” and paste it into a message to us. We reply with stock and the total.','Sao chép đơn hàng':'Copy order','Giá tham khảo theo TCGplayer Market quy đổi VNĐ, cập nhật mỗi sáng. Shop xác nhận lại giá khi nhận đơn.':'Prices follow TCGplayer Market, converted to VND and updated every morning. We confirm the price when we get your order.','Ẩn bớt bộ lọc':'Fewer filters','Để shop liên hệ':'So the shop can reach you','Ảnh lớn':'Large image'
 };
 var EN_R=[
-[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],[/^Đủ cả bộ/,'Full deck available'],[/^(\d+) lá mới về$/,'$1 new arrivals'],[/^Mỗi túi: /,'Each bag: '],[/^([\d.,]+) mã còn hàng\. Giá theo TCGplayer, cập nhật mỗi sáng\.$/,'$1 cards in stock. Priced from TCGplayer, updated every morning.'],[/^Combo tự chọn \((\d+) x (\d+) lá\)$/,'Pick-your-own combo ($1 x $2 cards)'],[/^Đã đủ (\d+) Combo tự chọn: (\d+) lá chỉ ([\d.,]+ đ), tiết kiệm ([\d.,]+ đ)\.$/,'You have $1 pick-your-own combo: $2 cards for only $3, saving $4.'],[/^Đã thêm (.+) vào danh sách hỏi hàng$/,'Added $1 to stock requests'],[/hỏi (\d+) lá/g,'$1 requested'],[/Còn thiếu (\d+) lá/g,'Missing $1 cards'],
+[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],[/^Đủ cả bộ/,'Full deck available'],[/^(\d+) lá mới về$/,'$1 new arrivals'],[/^Mỗi túi: /,'Each bag: '],[/^([\d.,]+) mã còn hàng\. Giá theo TCGplayer, cập nhật mỗi sáng\.$/,'$1 cards in stock. Priced from TCGplayer, updated every morning.'],[/^([\d.,]+) mã còn hàng\. Rê chuột lên thẻ để xem giá\.$/,'$1 cards in stock. Hover over a card to see its price.'],[/^([\d.,]+) mã còn hàng\. Chạm vào thẻ để xem giá\.$/,'$1 cards in stock. Tap a card to see its price.'],[/^Combo tự chọn \((\d+) x (\d+) lá\)$/,'Pick-your-own combo ($1 x $2 cards)'],[/^Đã đủ (\d+) Combo tự chọn: (\d+) lá chỉ ([\d.,]+ đ), tiết kiệm ([\d.,]+ đ)\.$/,'You have $1 pick-your-own combo: $2 cards for only $3, saving $4.'],[/^Đã thêm (.+) vào danh sách hỏi hàng$/,'Added $1 to stock requests'],[/hỏi (\d+) lá/g,'$1 requested'],[/Còn thiếu (\d+) lá/g,'Missing $1 cards'],
 [/Giá thu tính theo giá bán tại shop và lượng shop đang có: lá shop đang cần (\d+)%, shop còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, từ (\d+) bản tạm không thu\. Làm tròn xuống tới ([\d.,]+)đ, áp dụng cho thẻ Near Mint; lá có giá thu dưới ([\d.,]+ đ) không thu lẻ\. Giá chốt sau khi shop xem thẻ\./,'Buy prices depend on our sell price and how many copies we hold: cards we need $1%, $2–$3 copies $4%, $5–$6 copies $7%, $8–$9 copies $10%, from $11 copies we are not buying for now. Rounded down to $12đ, for Near Mint cards; cards with a buy price under $13 are not bought singly. Final price after we inspect the cards.'],
 [/^Khách: \(chưa điền tên\)$/,'Name: (not filled in)'],[/^Khách: /,'Name: '],[/^Liên hệ: \(chưa điền\)$/,'Contact: (not filled in)'],[/^Liên hệ: /,'Contact: '],[/^Ghi chú: /,'Note: '],
 [/^Giá thu dự kiến: /,'Estimated buy price: '],[/\(Theo bảng giá ngày ([\d-]+), thẻ Near Mint\. Shop xem thẻ và xác nhận lại\.\)/,'(Prices as of $1, Near Mint cards. The shop will inspect and confirm.)'],
@@ -675,7 +685,7 @@ var EN_R=[
 [/Túi (\d+) lá foil ngẫu nhiên/g,'Bag of $1 random foils'],[/Túi (\d+) lá Normal ngẫu nhiên/g,'Bag of $1 random Normals'],
 [/Combo (\d) domain/g,'$1-domain combo'],
 [/Combo · tự chọn (\d+) lá/g,'Combo · pick $1 cards'],[/Combo tự chọn (\d+) lá/g,'Pick-your-own combo · $1 cards'],
-[/Tự chọn (\d+) lá (\S+) ([\d.,]+ đ) bất kỳ/g,'Pick any $1 $2 cards at $3'],[/Lá combo tự chọn \(đã chọn (\d+)\)/g,'Pick-your-own combo cards ($1 picked)'],
+[/Tự chọn (\d+) lá (\S+) ([\d.,]+ đ) bất kỳ/g,'Pick any $1 $2 cards at $3'],[/Tự chọn (\d+) lá (\S+) bất kỳ/g,'Pick any $1 $2 cards'],[/^Mỗi (\d+) lá, lá giá ([\d.,]+ đ)$/,'Per $1 cards priced $2'],[/Lá combo tự chọn \(đã chọn (\d+)\)/g,'Pick-your-own combo cards ($1 picked)'],
 [/\((\d+) lá chỉ ([\d.,]+ đ)\)/g,'($1 cards for only $2)'],[/ đ để được (\d+)/g,' đ cards to get $1'],[/^Mỗi (\d+) lá$/,'Per $1 cards'],
 [/(\d+) playset\b/g,'$1 playsets'],[/(\d+) lá foil/g,'$1 foils'],[/(\d+) lá normal/gi,'$1 normals'],
 [/Các lá có thể có trong túi \((\d+) mã\)/g,'Cards that can be in the bag ($1)'],[/và (\d+) mã khác/g,'and $1 more'],
@@ -743,7 +753,7 @@ function pickCard(){
   const pk=CFG.pick,sm=rows.filter(r=>r.pk&&r.qty>0&&r.img).sort((a,b)=>b.qty-a.qty).slice(0,3);
   if(!pk||sm.length<3)return '';
   const was=pk.n*pk.max_price;
-  return `<article class="card combo" data-card="pick"><div class="pic">${art({combo:1,name:pk.name,sample:sm.map(r=>r.sku)})}</div><div class="meta"><b>${esc(pk.name)} ${pk.n} lá</b><small>Tự chọn ${pk.n} lá ${pk.rarity.join('/')} ${vnd(pk.max_price)} bất kỳ</small></div><div class="buy"><strong><s class="was">${vnd(was)}</s>${vnd(pk.price)}<span>Mỗi ${pk.n} lá</span></strong><span><button type="button" class="plus" data-pickf style="width:auto;padding:0 16px;font-size:15px;font-weight:700">Chọn lá</button></span></div></article>`;
+  return `<article class="card combo" data-card="pick"><div class="pic">${art({combo:1,name:pk.name,sample:sm.map(r=>r.sku)})}</div><div class="meta"><b>${esc(pk.name)} ${pk.n} lá</b><small>Tự chọn ${pk.n} lá ${pk.rarity.join('/')} bất kỳ</small></div><div class="buy"><strong><s class="was">${vnd(was)}</s>${vnd(pk.price)}<span>Mỗi ${pk.n} lá, lá giá ${vnd(pk.max_price)}</span></strong><span><button type="button" class="plus" data-pickf style="width:auto;padding:0 16px;font-size:15px;font-weight:700">Chọn lá</button></span></div></article>`;
 }
 function comboQuick(sku){
   const r=BY[sku];if(!r)return;
@@ -1000,7 +1010,7 @@ function others(r){
 }
 function drawSeen(){
   const l=seen.map(s=>BY[s]).filter(Boolean);
-  $('seenL').innerHTML=l.map(r=>`<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · ${r.qty?vnd(r.price):'hết hàng'}</small></button>`).join('');
+  $('seenL').innerHTML=l.map(r=>`<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)}${r.qty?` · còn ${r.qty}`:' · hết hàng'}</small></button>`).join('');
   $('seenS').hidden=!l.length;
 }
 function route(){
@@ -1156,6 +1166,11 @@ function sellText(){
 function open(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute('open','')}badge()}
 function shut(id){const d=$(id);d.close?d.close():d.removeAttribute('open');badge()}
 
+{const tch=matchMedia('(hover: none)');
+document.addEventListener('click',e=>{if(!tch.matches)return;const c2=e.target.closest('.card,.li');
+  document.querySelectorAll('.peek').forEach(x=>x!==c2&&x.classList.remove('peek'));
+  const p=e.target.closest('.card .pic,.li .pic');if(!p||!c2||c2.closest('dialog')||c2.classList.contains('peek'))return;
+  e.preventDefault();e.stopPropagation();c2.classList.add('peek')},true)}
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-sell]')){$('sText').value=store.get('rb_shop_sell','');$('sRule').textContent=`Giá thu tính theo giá bán tại shop và lượng shop đang có: lá shop đang cần ${Math.round(BUY_NEED*100)}%, shop còn 0-2 bản ${Math.round(BUY_RATE*100)}%, còn 3-5 bản ${Math.round(BUY_MID*100)}%, còn 6-9 bản ${Math.round(BUY_LOWR*100)}%, từ ${BUY_STOP} bản tạm không thu. Làm tròn xuống tới 1.000đ, áp dụng cho thẻ Near Mint; lá có giá thu dưới ${vnd(BUY_MIN)} không thu lẻ. Giá chốt sau khi shop xem thẻ.`;drawWant();if($('sText').value.trim())runSell();open('sell');$('sText').focus();return}
@@ -1270,7 +1285,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   chips($('prs'),PR,'pr','Mọi giá');
   chips($('typs'),TYP.filter(([v])=>rows.some(r=>typOk(r,v))),'typ','Mọi loại');
   chips($('costs'),[...'0123456'].map(v=>[v,v]).concat([['7','7+']]),'cost','Mọi chi phí');
-  {const n=rows.filter(r=>r.qty>0).length;if(n)$('heroP').textContent=`${n.toLocaleString(UI==='en'?'en-US':'vi-VN')} mã còn hàng. Giá theo TCGplayer, cập nhật mỗi sáng.`}
+  {const n=rows.filter(r=>r.qty>0).length;if(n)$('heroP').textContent=`${n.toLocaleString(UI==='en'?'en-US':'vi-VN')} mã còn hàng. ${matchMedia('(hover: hover)').matches?'Rê chuột lên thẻ':'Chạm vào thẻ'} để xem giá.`}
   {const champs=new Set(rows.filter(r=>/Champion|Legend/.test(r.type)).map(r=>r.base.split(',')[0].trim()));
    const all=[...new Set(rows.flatMap(r=>r.tags))].sort((a,b)=>a.localeCompare(b));
    const grp=(lbl,l)=>l.length?`<optgroup label="${lbl}">${l.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</optgroup>`:'';
@@ -1288,7 +1303,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   const top=stock.filter(r=>r.img).sort((a,b)=>b.price-a.price);
   const fan=[top[1],top[0],top[2]].filter(Boolean);
   $('fan').innerHTML=fan.map((r,i)=>`<button type="button" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}" style="--x:${[-62,0,62][i]}%;--r:${[-9,0,9][i]}deg;z-index:${[1,2,1][i]}"><img src="${pic(r)}" alt=""></button>`).join('');
-  if(top[0])$('figc').textContent=`${top[0].name} · ${vnd(top[0].price)}`;
+  if(top[0])$('figc').textContent=top[0].name;
   $('strip').innerHTML=top.slice(0,12).map(card).join('');$('feat').hidden=top.length<4;
   fetch('trending.json').then(r=>r.ok?r.json():null).then(t=>{
     (t&&t.top||[]).forEach((x,i)=>HOTR[x.sku]=i);
