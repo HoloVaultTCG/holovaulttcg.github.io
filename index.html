@@ -44,15 +44,19 @@ nav .bag{border-color:var(--gold);color:var(--ivory)}
 nav .bag b{background:var(--gold);color:var(--navy)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(32px,5vw,64px)}
-.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--ivory);margin-bottom:28px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--ivory);margin-bottom:0}
+.hlinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0}.hlinks button{background:none;border:0;padding:6px 0;min-height:44px;color:var(--ivory);font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer}.hlinks button:hover{color:var(--gold)}
 .hero p{font-size:18px;color:var(--beige);max-width:38ch;margin:18px 0 26px}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:6px;background:var(--beige);color:var(--navy);font-weight:800;text-decoration:none}
 .cta:hover{background:var(--ivory)}
-.stage{position:relative;margin:0;aspect-ratio:1/0.82;border-radius:8px;background:var(--slate);overflow:hidden;display:grid;place-items:center}
-.fan{position:relative;width:86%;height:78%}
+.stage{position:relative;margin:0;aspect-ratio:1/0.82;display:grid;place-items:center}
+.fan{position:relative;width:100%;height:86%}
 .fan button{position:absolute;top:50%;left:50%;width:40%;aspect-ratio:5/7;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--well);box-shadow:0 22px 40px -12px rgb(5 14 28/.7);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .25s}
 .fan button:hover{transform:translate(-50%,-54%) translateX(var(--x)) rotate(var(--r))}
 .fan img{width:100%;height:100%;object-fit:cover;display:block}
+.fan button::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 20%,rgb(255 236 190/.32) calc(var(--mx,50%) - 7%),rgb(170 220 255/.26) var(--mx,50%),rgb(255 180 230/.22) calc(var(--mx,50%) + 7%),transparent 80%)}
+.fan button.holo::after{opacity:1}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}[data-lenis-prevent]{overscroll-behavior:contain}
 .stage figcaption{position:absolute;left:20px;bottom:14px;right:20px;color:var(--beige);font-size:14px;font-weight:600}
 
 .bar{position:sticky;top:0;z-index:20;background:rgb(250 247 240/.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -63,6 +67,7 @@ nav .bag b{background:var(--gold);color:var(--navy)}
 .search input:focus,.form input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgb(196 164 106/.3)}
 select{min-height:48px;border-radius:6px;border:1.5px solid var(--line);background:#fff;padding:0 14px}
 .bar .bag{min-height:48px}
+@media(min-width:701px){.bar.hdr .bag{visibility:hidden}}
 
 .filters{display:grid;gap:10px;padding-top:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
@@ -70,26 +75,31 @@ select{min-height:48px;border-radius:6px;border:1.5px solid var(--line);backgrou
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--navy)}
 .chip:hover{border-color:var(--gold)}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.chip[data-v=""][aria-pressed=true]{background:var(--well);border-color:var(--well);color:var(--navy);font-weight:700}
 .chip small{font-size:13px;opacity:.7;margin-left:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seg{display:inline-flex;background:var(--beige);border-radius:6px;padding:4px}
-.seg button{min-height:36px;padding:0 16px;border:0;border-radius:4px;background:transparent;font-weight:700;font-size:15px;color:var(--slate)}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:6px;background:transparent;font-weight:700;font-size:15px;color:var(--slate)}
 .seg button[aria-pressed=true]{background:var(--ivory);color:var(--navy);box-shadow:0 1px 3px rgb(20 43 74/.15)}
 .count{color:var(--slate);font-size:15px}
 .fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .fbar:empty{display:none}
 #fTog{display:none;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;font-weight:800;font-size:15px;color:var(--navy);align-items:center;gap:8px}
-#fTog b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--navy);color:var(--ivory);font-size:12px;padding:0 6px}
+#fTog b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--navy);color:var(--ivory);font-size:13px;padding:0 6px}
 #fTog b:empty{display:none}
 .act{display:contents}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 12px;border-radius:18px;background:var(--beige);border:0;font-weight:700;font-size:14px;color:var(--navy)}
-.pill span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:11px;background:rgb(20 43 74/.12);font-size:15px;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 12px;border-radius:999px;background:var(--beige);border:0;font-weight:700;font-size:14px;color:var(--navy)}
+.pill span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:rgb(20 43 74/.12);font-size:15px;line-height:1}
 .pill.clr{background:transparent;text-decoration:underline;padding:0 8px}
-@media(max-width:700px){#fTog{display:inline-flex}.filters.fold{display:none}.fbar{margin-bottom:6px}}
+@media(max-width:700px){#fTog{display:inline-flex}.filters.fold{display:none}.fbar{margin-bottom:6px}.fmore{display:none}}
+@media(min-width:701px){.filters:not(.all) .fx{display:none}.fmore{border-style:dashed}}
 
 section{padding-top:clamp(30px,4vw,48px)}
+.band{position:relative;isolation:isolate;margin-top:clamp(30px,4vw,48px);padding-bottom:clamp(28px,4vw,44px)}.band::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--navy);z-index:-1}.band .sh h2{color:var(--ivory)}.band .strip{scrollbar-color:var(--gold) transparent}.band:not(:has(section:not([hidden]))){display:none}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:16px}
 .sh h2{font-size:clamp(26px,3.2vw,36px)}
+.snote{flex:1 0 100%;width:100%;order:3;margin:4px 0 0;color:var(--slate);font-size:15px}.band .snote{color:var(--beige)}
+.newgo{margin-right:auto;margin-left:6px;background:none;border:0;padding:8px 0;min-height:44px;font:inherit;font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,18vw,210px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .strip .card{scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -102,12 +112,12 @@ section{padding-top:clamp(30px,4vw,48px)}
 .pager span{min-width:24px;text-align:center;color:var(--slate)}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--beige);border-radius:6px;padding:10px 10px 12px;border:1.5px solid transparent}
 .card.on{border-color:var(--gold)}
-.pic{position:relative;display:block;width:100%;aspect-ratio:5/7;padding:0;border:0;border-radius:4px;background:var(--well);overflow:hidden;cursor:zoom-in}
+.pic{position:relative;display:block;width:100%;aspect-ratio:5/7;padding:0;border:0;border-radius:6px;background:var(--well);overflow:hidden;cursor:zoom-in}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .pic img{transform:scale(1.035)}
 .pic .no{display:grid;place-items:center;height:100%;color:var(--slate);font-size:14px}
-.foil{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;padding:2px 8px;border-radius:3px}
-.low{position:absolute;top:10px;right:10px;background:var(--navy);color:var(--ivory);font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
+.foil{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px}
+.low{position:absolute;top:10px;right:10px;background:var(--navy);color:var(--ivory);font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
 .meta{display:grid;gap:2px;padding:0 4px}
 .meta small{color:var(--slate);font-size:13px;font-weight:600}
 .meta b{font-size:16px;line-height:1.3}
@@ -138,7 +148,7 @@ dialog::backdrop{background:rgb(10 22 40/.55)}
 .dfoot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--beige)}
 .lines{list-style:none;margin:0;padding:0}
 .lines li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.lines img,.lines .ph{width:58px;aspect-ratio:5/7;border-radius:7px;object-fit:cover;background:var(--well);grid-row:span 2}
+.lines img,.lines .ph{width:58px;aspect-ratio:5/7;border-radius:6px;object-fit:cover;background:var(--well);grid-row:span 2}
 .lines .nm{font-weight:700;line-height:1.3}
 .lines .mt{color:var(--slate);font-size:13px;font-weight:600}
 .lines .tt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
@@ -159,7 +169,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .sumb div{display:flex;justify-content:space-between;gap:12px}.sumb b{font-variant-numeric:tabular-nums;color:var(--ink)}.sumb .disc b{color:#a3392a}
 .perks{display:grid;gap:8px;margin-bottom:12px}
 .perk{font-size:14px;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.perk .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.perk .bar i{display:block;height:100%;background:var(--gold)}
+.perk .bar{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.perk .bar i{display:block;height:100%;background:var(--gold)}
 .perk button{font:inherit;font-weight:700;color:var(--navy);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .perk.ok{border-color:#3f8f5a;color:#24613a}
 .form select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;width:100%;font:inherit}
@@ -169,7 +179,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .lines .pnote li,.lines .shared li{display:list-item;padding:2px 0;border:0}
 .champs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(116px,12vw,140px);gap:12px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
 .champ{display:grid;gap:6px;border:0;background:var(--beige);border-radius:6px;padding:8px;text-align:left;cursor:pointer;color:var(--navy)}
-.champ .th{display:block;aspect-ratio:5/7;border-radius:4px;overflow:hidden;background:var(--well)}
+.champ .th{display:block;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--well)}
 .champ .th img{width:100%;height:100%;object-fit:cover;display:block}
 .champ b{font-size:15px;line-height:1.2}.champ small{color:var(--slate);font-size:13px}
 .champ:hover{outline:2px solid var(--gold)}.champ:focus-visible{outline:3px solid var(--gold)}
@@ -189,12 +199,12 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .ana .in2{padding:0 14px 14px;display:grid;gap:14px}
 .ana h4{margin:0 0 6px;font-size:13px;color:var(--slate);font-weight:700}
 .curve{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:92px}
-.curve div{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:12px;font-weight:700}
-.curve i{align-self:end;display:block;background:var(--navy);border-radius:3px 3px 0 0;min-height:2px}
+.curve div{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:13px;font-weight:700}
+.curve i{align-self:end;display:block;background:var(--navy);border-radius:6px 3px 0 0;min-height:2px}
 .curve span{color:var(--slate);font-weight:600}
 .dbars{display:grid;gap:5px;font-size:13px}
 .dbars div{display:grid;grid-template-columns:70px 1fr 28px;gap:8px;align-items:center}
-.dbars i{display:block;height:10px;border-radius:5px}
+.dbars i{display:block;height:10px;border-radius:6px}
 .dbars b{text-align:right}
 .ttags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.ttags span{background:var(--beige);border-radius:12px;padding:2px 10px}
 .totop{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--ivory);color:var(--navy);font-size:22px;font-weight:800;box-shadow:0 8px 20px -8px rgb(10 22 40/.5);display:none}
@@ -202,15 +212,15 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .qnav{position:absolute;top:16px;right:70px;display:flex;gap:6px;z-index:2}
 .qnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--ivory);font-size:20px;font-weight:800;color:var(--navy)}
 .qnav button:disabled{opacity:.35}
-.qnav small{align-self:center;font-size:12px;color:var(--slate);margin-right:4px}
-.newt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#24613a;color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+.qnav small{align-self:center;font-size:13px;color:var(--slate);margin-right:4px}
+.newt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#24613a;color:#fff;font-size:13px;font-weight:800;vertical-align:1px}
 .esug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .esug button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;font-weight:700;color:var(--navy)}
 .dym{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .dym button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;font-weight:700;color:var(--navy)}
-.fnew{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#24613a;color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+.fnew{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#24613a;color:#fff;font-size:13px;font-weight:800;vertical-align:1px}
 .favb{position:relative}.favb.dot::after{content:'';position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#a3392a;border:2px solid #fff}
-.pkt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:800;vertical-align:1px}
+.pkt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;vertical-align:1px}
 .total span{color:var(--slate);font-weight:700}
 .total strong{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .go{display:grid;gap:10px}
@@ -222,7 +232,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 #msg{min-height:22px;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--navy)}
 #msg.err{color:#a3392a}
 
-.quick{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;margin:auto}
+.quick{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:12px;margin:auto}
 .qv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px}
 .qv .pic{cursor:default;border-radius:6px}
 .qv h2{font-size:clamp(26px,3.4vw,38px);margin:6px 0 10px;padding-right:44px}
@@ -235,36 +245,42 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .cex{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .cex li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;font-size:14px}
 .cex button{display:contents;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.cex .th,.cpool .th{display:block;aspect-ratio:5/7;border-radius:3px;overflow:hidden;background:var(--well)}
+.cex .th,.cpool .th{display:block;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--well)}
 .cex .th img,.cpool .th img{width:100%;height:100%;object-fit:cover;display:block}
 .cpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
-.cpool button{border:0;padding:0;background:none;cursor:pointer;border-radius:3px}
+.cpool button{border:0;padding:0;background:none;cursor:pointer;border-radius:6px}
 .cpool button:focus-visible,.cex button:focus-visible{outline:2px solid var(--gold)}
 .combo .pic[data-cz]{cursor:pointer}
 .cnote{font-size:13px;color:var(--slate);margin-top:10px}
 .ph{margin:14px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .ph b{font-size:14px}.ph .up{color:#a3392a}.ph .dn{color:#24613a}
 .ph svg{display:block;width:100%;height:64px;margin:8px 0 4px;overflow:visible}
-.ph .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--slate)}
+.ph .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--slate)}
 .addw .plus,.addw .step{width:100%;height:54px}
 .addw .plus{font-size:17px;font-weight:800}
 .addw .step{justify-content:space-between;padding:0 8px}
 .addw .step button{height:54px;width:54px}
 .qclose{position:absolute;top:14px;right:14px;background:var(--ivory);z-index:1}
 
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--ivory);border-radius:8px;padding:8px 8px 8px 20px;box-shadow:0 14px 30px -10px rgb(10 22 40/.6);max-width:620px;margin:0 auto}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--ivory);border-radius:6px;padding:8px 8px 8px 20px;box-shadow:0 14px 30px -10px rgb(10 22 40/.6);max-width:620px;margin:0 auto}
 .dock.on{display:flex}
 .dock span{font-weight:700}
 .dock button{min-height:46px;padding:0 20px;border-radius:6px;border:0;background:var(--gold);color:var(--navy);font-weight:800}
 .toast{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:40;background:var(--navy);color:var(--ivory);border:1px solid var(--gold);padding:10px 18px;border-radius:6px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1}
+.ar{width:18px;height:18px;flex:none}.totop .ar{width:22px;height:22px;display:block;margin:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ivory);color:var(--navy);padding:10px 16px;border-radius:6px;font-weight:800;text-decoration:none}.skip:focus{top:12px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end;margin-top:clamp(8px,2vw,24px);padding:clamp(16px,3vw,32px) 0 clamp(32px,4vw,48px)}.how h2{grid-column:1/-1;font-size:clamp(26px,3.2vw,36px)}.how p{margin:0;max-width:62ch;font-size:17px}.how .terms{grid-column:1;color:var(--slate);font-size:15px}.how .cta{grid-column:2;grid-row:2/4;background:var(--navy);color:var(--ivory)}@media(max-width:700px){.how{grid-template-columns:1fr}.how .cta{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+.qleft{display:block;font-size:15px;font-weight:600;color:var(--slate);margin-top:8px}
+@media(max-width:700px){.toast{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 
 @media(prefers-reduced-motion:no-preference){.drawer[open]{animation:slide .28s ease-out}.quick[open]{animation:rise .22s ease-out}}
 @keyframes slide{from{translate:100% 0}}
 @keyframes rise{from{opacity:0;translate:0 16px}}
 @keyframes up{from{translate:0 100%}}
 @media(prefers-reduced-motion:reduce){.fan button,.pic img,.toast{transition:none}}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.stage{aspect-ratio:1/0.72}.hero p{max-width:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:12px}.stage{aspect-ratio:2/1}.fan button{width:27%}.hero p{max-width:none}}
+@media(max-width:600px){.hero{gap:8px;padding-bottom:20px}.stage{aspect-ratio:1/0.5}.hero p{margin:12px 0 18px}.fan button{width:27%}.stage figcaption{display:none}.hlinks{margin-top:10px}}
 @media(max-width:600px){
   .bar .bag{display:none}
   .bar select{width:112px;padding:0 10px}.search input{padding-right:12px}
@@ -286,13 +302,13 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--slate);min-hei
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;background:var(--c)}
 .sold{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
 .sold button{flex:none;display:grid;grid-template-columns:40px auto;grid-template-rows:auto auto;gap:0 10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:6px 14px 6px 6px;color:var(--navy)}
-.sold .th{grid-row:span 2;width:40px;aspect-ratio:5/7;border-radius:3px;overflow:hidden;background:var(--well);display:block}
+.sold .th{grid-row:span 2;width:40px;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--well);display:block}
 .sold .th img{width:100%;height:100%;object-fit:cover;display:block}
 .sold b{font-size:14px;line-height:1.25}
 .sold small{font-size:13px;color:var(--slate);font-weight:600}
-.lines .th{width:58px;aspect-ratio:5/7;border-radius:4px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
+.lines .th{width:58px;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
 .lines .th img{width:100%;height:100%;object-fit:cover;display:block}
-.ban{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:3px;background:#a3392a;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;vertical-align:1px}
+.ban{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#a3392a;color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;vertical-align:1px}
 .askh{font-size:15px;font-weight:800;margin:20px 0 0;color:var(--slate)}
 .hint{margin:10px 0 0;font-size:13px;color:var(--slate)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
@@ -300,9 +316,9 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .cta.ghost{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--gold)}
 .cta.ghost:hover{background:rgb(196 164 106/.18)}
 .sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;list-style:none;margin:0;padding:6px;background:#fff;border:1.5px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -14px rgb(20 43 74/.4);max-height:min(70vh,460px);overflow-y:auto}
-.sug li,.oth button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:6px 8px;border-radius:4px;cursor:pointer;text-align:left}
+.sug li,.oth button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;text-align:left}
 .sug li[aria-selected=true],.sug li:hover,.oth button:hover{background:var(--ivory)}
-.sug .th,.oth .th{width:36px;aspect-ratio:5/7;border-radius:3px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
+.sug .th,.oth .th{width:36px;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--well);grid-row:span 2;display:block}
 .sug .th img,.oth .th img{width:100%;height:100%;object-fit:cover;display:block}
 .sug b,.oth b{font-size:15px;line-height:1.25;font-weight:700}
 .sug small,.oth small{color:var(--slate);font-size:13px;font-weight:600}
@@ -337,7 +353,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .dl b{font-weight:700;line-height:1.3}
 .dl em{font-style:normal;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dl small{grid-column:2/4;color:var(--slate);font-size:13px;font-weight:600}
-.st{font-size:12px;font-weight:800;padding:2px 8px;border-radius:3px;background:#3f7d55;color:#fff;white-space:nowrap}
+.st{font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px;background:#3f7d55;color:#fff;white-space:nowrap}
 .st.part{background:var(--gold);color:var(--navy)}.st.no{background:#a3392a}
 .dfo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;bottom:-24px;background:var(--ivory);padding:14px 0 4px;border-top:1px solid var(--line)}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
@@ -352,6 +368,8 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .bag,.seg button{white-space:nowrap}
 .tagsel{max-width:100%}
 .navr{display:flex;gap:10px;align-items:center}
+.navr .bi{display:none;flex:none;width:20px;height:20px}
+@media(max-width:430px){.navr{gap:6px}.navr .bl{display:none}.navr .bi{display:block}.navr .bag{padding:0 12px;gap:6px}}
 .navr .lang{padding:0 14px;letter-spacing:.04em}
 .qx .fav{width:auto;height:44px;margin:0;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;display:flex;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}
 .qx .fav[aria-pressed=true]{color:#a3392a;border-color:#a3392a}
@@ -362,7 +380,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .rows{display:grid;border-top:1px solid var(--line)}
 .li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto 40px;gap:4px 16px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
 .li.on{background:rgb(196 164 106/.12)}
-.li .pic{width:52px;border-radius:3px}
+.li .pic{width:52px;border-radius:6px}
 .li .nm b{display:block;font-weight:700;line-height:1.3}
 .li .nm small{color:var(--slate);font-size:13px;font-weight:600}
 .li .pr{text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
@@ -372,7 +390,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .li .step{height:40px}.li .step button{height:40px;width:38px}.li .plus{width:44px;height:44px}
 .ctext{white-space:pre-line;font-size:15px;line-height:1.55;margin:0 0 18px;padding:12px 14px;background:#fff;border-radius:6px;border:1px solid var(--line)}
 .ctext b{font-weight:800}
-.flink{border:0;background:none;padding:0;margin-top:6px;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.flink{border:0;background:none;padding:10px 0;min-height:44px;margin-top:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #sell .two label{display:grid;gap:5px;font-size:14px;font-weight:700}
 #sell .two input{min-height:44px;border-radius:6px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;background:#fff}
@@ -380,7 +398,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 @media(max-width:600px){#sell .two{grid-template-columns:1fr}}
 .was{display:inline;margin-right:6px;color:var(--slate);font-weight:600;font-size:.8em;text-decoration:line-through}
 .buy strong .was{display:inline;font-size:13px}
-.saleb{position:absolute;bottom:10px;left:10px;background:#a8322a;color:#fff;font-size:13px;font-weight:800;padding:2px 8px;border-radius:3px}
+.saleb{position:absolute;bottom:10px;left:10px;background:#a8322a;color:#fff;font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px}
 .st.need{background:#a8322a;color:#fff}
 .wantl{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .wantl button{min-height:36px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font-size:13px;font-weight:700;color:var(--navy)}
@@ -396,7 +414,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .lang{display:inline-flex;margin:0 0 8px}
 .lang button{min-height:34px;font-size:13px}
 .qtags{display:flex;flex-wrap:wrap;gap:6px}
-.qtags button{min-height:32px;padding:0 10px;border-radius:4px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--navy)}
+.qtags button{min-height:32px;padding:0 10px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--navy)}
 .qtags button:hover{border-color:var(--gold)}
 .qv .pic{cursor:zoom-in}
 .zoom{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;background:rgb(10 22 40/.94);padding:0}
@@ -415,40 +433,52 @@ button.cta{border:0;font-weight:800;cursor:pointer}
 .deckb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--beige);font-size:14px;font-weight:600}
 .deckb button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;font-weight:800;font-size:14px;white-space:nowrap}
 </style>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
 </head>
 <body>
-<div class="top"><div class="in"><nav><a class="logo" href="#all"><img src="brand/logo_ngang.png" alt="HoloVault" width="162" height="36"></a><span class="navr"><button type="button" class="bag lang" id="uiLang" data-noi18n>EN</button><button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8.2 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.3-1.8 4.5-9.2 9-9.2 9z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag>Giỏ hàng <b data-n>0</b></button></span></nav></div>
+<a class="skip" href="#all">Tới danh sách thẻ</a>
+<div class="top"><div class="in"><nav><a class="logo" href="#all"><img src="brand/logo_ngang.png" alt="HoloVault" width="162" height="36"></a><span class="navr"><button type="button" class="bag lang" id="uiLang" data-noi18n>EN</button><button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.96173 18.9108C6.01943 16.5913 2 14 2 9.13704C2 4.2741 7.50016 0.825403 12 5.50057C16.4998 0.825403 22 4.2741 22 9.13704C22 14 17.9806 16.5913 15.0383 18.9108C14 19.7293 13 20.4999 12 20.4999C11 20.4999 10 19.7293 8.96173 18.9108Z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag aria-label="Giỏ hàng"><span class="bl">Giỏ hàng</span><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M11.1481 21.5H12.851C16.7834 21.5 18.7496 21.5 19.9152 20.3616C20.1262 20.1555 20.3138 19.9267 20.4745 19.6793C21.3622 18.3131 20.9766 16.3851 20.2054 12.5291C19.6682 9.84329 19.3996 8.50036 18.5122 7.63543C18.3482 7.47557 18.1707 7.3301 17.9818 7.20061C16.9596 6.5 15.5901 6.5 12.851 6.5H11.1481C8.40907 6.5 7.03956 6.5 6.01737 7.20061C5.82845 7.3301 5.651 7.47557 5.48697 7.63543C4.5995 8.50036 4.33092 9.84329 3.79375 12.5291C3.02255 16.3851 2.63695 18.3131 3.52461 19.6793C3.68534 19.9267 3.87293 20.1555 4.08398 20.3616C5.24955 21.5 7.21574 21.5 11.1481 21.5Z"/><path d="M9 6.51973V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V6.51973"/></g></svg> <b data-n>0</b></button></span></nav></div>
 
 <header class="in hero">
   <div>
     <h1>Pick your card</h1>
-    <div class="ctas"><a class="cta" href="#all">Xem tất cả thẻ <span aria-hidden="true">↓</span></a><button type="button" class="cta ghost" data-deck>Dán decklist</button><button type="button" class="cta ghost" data-sell>Bán thẻ cho shop</button></div>
+    <p id="heroP">Giá theo TCGplayer, cập nhật mỗi sáng.</p>
+    <div class="ctas"><a class="cta" href="#all" id="heroGo">Xem thẻ còn hàng <svg class="ar" viewBox="0 0 24 24" aria-hidden="true" style="rotate:180deg"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20L12 4M6 10L12 4L18 10"/></svg></a></div>
+    <p class="hlinks"><button type="button" data-deck>Dán decklist để kiểm tra kho</button><button type="button" data-sell>Bán thẻ cho shop</button></p>
   </div>
   <figure class="stage"><div class="fan" id="fan"></div><figcaption id="figc"></figcaption></figure>
 </header>
 </div>
 
 <div class="bar" role="search" aria-label="Tìm và sắp xếp thẻ"><div class="in">
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Tìm tên, mã hoặc nội dung lá" aria-label="Tìm thẻ" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off"><ul class="sug" id="sug" role="listbox" aria-label="Gợi ý" hidden></ul></div>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></svg><input type="search" id="q" placeholder="Tìm tên, mã hoặc nội dung lá" aria-label="Tìm thẻ" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off"><ul class="sug" id="sug" role="listbox" aria-label="Gợi ý" hidden></ul></div>
   <select id="sort" aria-label="Sắp xếp"><option value="code">Theo mã</option><option value="pd">Giá cao trước</option><option value="pa">Giá thấp trước</option><option value="name">Tên A–Z</option><option value="new">Mới về trước</option><option value="hot">Đang được săn</option><option value="sale">Giảm giá nhiều</option><option value="many">Còn nhiều nhất</option></select>
-  <button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8.2 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.3-1.8 4.5-9.2 9-9.2 9z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag>Giỏ <b data-n>0</b></button>
+  <button type="button" class="bag favb" data-open-fav aria-label="Yêu thích"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.96173 18.9108C6.01943 16.5913 2 14 2 9.13704C2 4.2741 7.50016 0.825403 12 5.50057C16.4998 0.825403 22 4.2741 22 9.13704C22 14 17.9806 16.5913 15.0383 18.9108C14 19.7293 13 20.4999 12 20.4999C11 20.4999 10 19.7293 8.96173 18.9108Z"/></svg><b data-fc>0</b></button><button type="button" class="bag" data-open-bag>Giỏ <b data-n>0</b></button>
 </div></div>
 
 <main class="in">
+  <section id="soldS" hidden>
+    <div class="sh"><h2>Vừa bán</h2></div>
+    <div class="sold" id="soldL"></div>
+  </section>
   <section id="feat" hidden>
     <div class="sh"><h2>Đáng chú ý</h2></div>
     <div class="strip" id="strip"></div>
   </section>
 
+  <div class="band">
   <section id="comboS" hidden>
-    <div class="sh"><h2>Combo tiết kiệm</h2></div>
+    <div class="sh"><h2>Combo tiết kiệm</h2><p class="snote" id="comboN"></p></div>
     <div class="strip" id="comboL"></div>
   </section>
 
   <section id="pairS" hidden>
-    <div class="sh"><h2>Combo 2 domain</h2></div>
+    <div class="sh"><h2>Combo 2 domain</h2><p class="snote" id="pairN"></p></div>
     <div class="strip" id="pairL"></div>
   </section>
+  </div>
 
   <section id="saleS" hidden>
     <div class="sh"><h2>Đang giảm giá</h2></div>
@@ -461,31 +491,27 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   </section>
 
   <section id="newS" hidden>
-    <div class="sh"><h2>Mới về</h2></div>
-    <div class="strip" id="newL"></div>
+    <div class="strip" id="newL" hidden></div>
   </section>
 
-  <section id="soldS" hidden>
-    <div class="sh"><h2>Vừa bán</h2></div>
-    <div class="sold" id="soldL"></div>
-  </section>
 
   <section id="all">
-    <div class="sh"><h2>Tất cả thẻ</h2><div class="tools"><span class="count" id="cnt">Đang tải danh sách thẻ…</span><div class="seg vw" id="vw" role="group" aria-label="Kiểu xem"><button type="button" data-vw="grid" aria-pressed="true">Lưới</button><button type="button" data-vw="list" aria-pressed="false">Danh sách</button></div></div></div>
+    <div class="sh"><h2>Tất cả thẻ</h2><button type="button" class="newgo" id="newGo" hidden></button><div class="tools"><span class="count" id="cnt">Đang tải danh sách thẻ…</span><div class="seg vw" id="vw" role="group" aria-label="Kiểu xem"><button type="button" data-vw="grid" aria-pressed="true">Lưới</button><button type="button" data-vw="list" aria-pressed="false">Danh sách</button></div></div></div>
     <div class="fbar" id="fbar"><button type="button" id="fTog" aria-expanded="false" aria-controls="filters">Bộ lọc <b id="fN"></b></button><div class="act" id="fAct"></div><input class="lnk" id="fLnk" readonly aria-label="Link danh sách đang lọc" hidden style="flex:1 1 260px;min-height:40px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px"></div>
     <div class="filters fold" id="filters">
       <div class="chips" id="sets" role="group" aria-label="Set"></div>
       <div class="chips" id="doms" role="group" aria-label="Domain"></div>
       <div class="chips" id="prs" role="group" aria-label="Khoảng giá"></div>
-      <div class="chips" id="typs" role="group" aria-label="Loại thẻ"></div>
-      <div class="chips" id="costs" role="group" aria-label="Chi phí năng lượng"></div>
-      <div class="chips"><select class="tagsel" id="tagsel" aria-label="Tướng hoặc khu vực"><option value="">Tướng / khu vực: tất cả</option></select></div>
+      <div class="chips fx" id="typs" role="group" aria-label="Loại thẻ"></div>
+      <div class="chips fx" id="costs" role="group" aria-label="Chi phí năng lượng"></div>
+      <div class="chips fx"><select class="tagsel" id="tagsel" aria-label="Tướng hoặc khu vực"><option value="">Tướng / khu vực: tất cả</option></select></div>
       <div class="row">
         <div class="chips" id="rars" role="group" aria-label="Độ hiếm"></div>
         <div class="chips">
           <div class="seg" id="fins" role="group" aria-label="Finish"><button type="button" data-f="" aria-pressed="true">Tất cả</button><button type="button" data-f="Normal" aria-pressed="false">Normal</button><button type="button" data-f="Foil" aria-pressed="false">Foil</button></div>
           <button type="button" class="chip" id="onlyIn" aria-pressed="false">Chỉ lá còn hàng</button>
           <button type="button" class="chip" id="pkIn" aria-pressed="false" hidden>Lá combo tự chọn</button>
+          <button type="button" class="chip fmore" id="fMore" aria-expanded="false" aria-controls="filters">Thêm bộ lọc</button>
         </div>
       </div>
     </div>
@@ -497,14 +523,21 @@ button.cta{border:0;font-weight:800;cursor:pointer}
     <div class="sh"><h2>Bạn vừa xem</h2></div>
     <div class="sold" id="seenL"></div>
   </section>
+
+  <section id="howS" class="how">
+    <h2>Cách đặt</h2>
+    <p>Thêm thẻ vào giỏ, bấm “Sao chép đơn hàng” rồi dán vào tin nhắn gửi shop. Shop sẽ báo lại tồn kho và tổng tiền.</p>
+    <p class="terms">Giá tham khảo theo TCGplayer Market quy đổi VNĐ, cập nhật mỗi sáng. Shop xác nhận lại giá khi nhận đơn.</p>
+    <a class="cta" href="#all" id="endGo">Xem thẻ còn hàng <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20L12 4M6 10L12 4L18 10"/></svg></a>
+  </section>
 </main>
-<footer><div class="in"><img class="flogo" src="brand/logo_day_du.png" alt="HoloVault TCG Shop, est. 2026" width="109" height="120"><span>Giá tham khảo theo TCGplayer Market quy đổi VNĐ. Shop xác nhận lại khi nhận đơn.<br><button type="button" class="flink" data-sell>Bạn có thẻ muốn bán? Shop thu mua thẻ Riftbound</button></span></div></footer>
+<footer><div class="in"><img class="flogo" src="brand/logo_day_du.png" alt="HoloVault TCG Shop, est. 2026" width="109" height="120"><span><button type="button" class="flink" data-sell>Bạn có thẻ muốn bán? Shop thu mua thẻ Riftbound</button></span></div></footer>
 
 <div class="dock" id="dock"><span id="dockT"></span><button type="button" data-open-bag>Xem giỏ hàng</button></div>
 <div class="toast" id="toast" role="status"></div>
-<button type="button" class="totop" id="totop" aria-label="Lên đầu trang">↑</button>
+<button type="button" class="totop" id="totop" aria-label="Lên đầu trang"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20L12 4M6 10L12 4L18 10"/></svg></button>
 
-<dialog class="drawer" id="bag" aria-labelledby="bagH">
+<dialog class="drawer" id="bag" data-lenis-prevent aria-labelledby="bagH">
   <div class="dh"><h2 id="bagH">Giỏ hàng</h2><button type="button" class="x" id="bagX" aria-label="Đóng">×</button></div>
   <div class="dbody">
     <ul class="lines" id="lines"></ul>
@@ -532,7 +565,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   </div>
 </dialog>
 
-<dialog class="quick deckd" id="deck" aria-labelledby="deckH">
+<dialog class="quick deckd" id="deck" data-lenis-prevent aria-labelledby="deckH">
   <button type="button" class="x qclose" id="deckX" aria-label="Đóng">×</button>
   <div class="dk">
     <h2 id="deckH">Dán decklist</h2>
@@ -543,7 +576,7 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   </div>
 </dialog>
 
-<dialog class="quick deckd" id="sell" aria-labelledby="sellH">
+<dialog class="quick deckd" id="sell" data-lenis-prevent aria-labelledby="sellH">
   <button type="button" class="x qclose" id="sellX" aria-label="Đóng">×</button>
   <div class="dk">
     <h2 id="sellH">Bán thẻ cho shop</h2>
@@ -556,15 +589,15 @@ button.cta{border:0;font-weight:800;cursor:pointer}
   </div>
 </dialog>
 
-<dialog class="drawer" id="favD" aria-labelledby="favH">
+<dialog class="drawer" id="favD" data-lenis-prevent aria-labelledby="favH">
   <div class="dh"><h2 id="favH">Yêu thích</h2><button type="button" class="x" id="favX" aria-label="Đóng">×</button></div>
   <div class="dbody"><ul class="lines" id="favL"></ul></div>
   <div class="dfoot"><div class="go"><button type="button" class="primary" id="favAdd">Thêm các lá còn hàng vào giỏ</button><button type="button" class="ask" id="favAsk" style="min-height:50px">Hỏi hàng các lá đang hết</button></div><p class="hint">Danh sách lưu trên trình duyệt này.</p></div>
 </dialog>
 
-<dialog class="zoom" id="zoom" aria-label="Ảnh lớn"><button type="button" class="x" id="zoomX" aria-label="Đóng">×</button><img id="zoomI" alt=""></dialog>
+<dialog class="zoom" id="zoom" data-lenis-prevent aria-label="Ảnh lớn"><button type="button" class="x" id="zoomX" aria-label="Đóng">×</button><img id="zoomI" alt=""></dialog>
 
-<dialog class="quick" id="quick" aria-labelledby="qName">
+<dialog class="quick" id="quick" data-lenis-prevent aria-labelledby="qName">
   <button type="button" class="x qclose" id="quickX" aria-label="Đóng">×</button>
   <div class="qnav" id="qnav" hidden><small id="qpos"></small><button type="button" id="qprev" aria-label="Lá trước">‹</button><button type="button" id="qnext" aria-label="Lá sau">›</button></div>
   <div class="qv" id="qBody"></div>
@@ -622,10 +655,10 @@ var EN_X={
 'ĐƠN HÀNG HOLOVAULT':'HOLOVAULT ORDER','HỎI HÀNG HOLOVAULT':'HOLOVAULT STOCK REQUEST','Hỏi hàng (đang hết / còn thiếu):':'Stock requests (sold out / short):',
 'BÁN THẺ CHO HOLOVAULT':'SELLING TO HOLOVAULT','Sao chép tin hỏi hàng':'Copy stock request','Shop đủ hàng, tạm không thu':'Fully stocked, not buying now','shop đủ hàng, tạm không thu':'fully stocked, not buying now',
 'Giá thấp, không thu lẻ':'Too cheap to buy singly','giá thấp, không thu lẻ':'too cheap to buy singly',
-'lá':'cards','thẻ':'cards','mã':'items','năng lượng':'energy','và':'and','bất kỳ':'any','tiết kiệm':'save','Còn':'Left','túi':'bags','hết hàng':'sold out','Thêm':'Add','vào giỏ':'to cart','Thêm vào giỏ':'Add to cart','Để shop liên hệ':'So the shop can reach you','Ảnh lớn':'Large image'
+'lá':'cards','thẻ':'cards','mã':'items','năng lượng':'energy','và':'and','bất kỳ':'any','tiết kiệm':'save','Còn':'Left','túi':'bags','hết hàng':'sold out','Thêm':'Add','vào giỏ':'to cart','Thêm vào giỏ':'Add to cart','Xem thẻ còn hàng':'Browse cards in stock','Dán decklist để kiểm tra kho':'Paste a decklist to check stock','Giá theo TCGplayer, cập nhật mỗi sáng.':'Priced from TCGplayer, updated every morning.','Thêm bộ lọc':'More filters','Cách đặt':'How to order','Tới danh sách thẻ':'Skip to the card list','Thêm thẻ vào giỏ, bấm “Sao chép đơn hàng” rồi dán vào tin nhắn gửi shop. Shop sẽ báo lại tồn kho và tổng tiền.':'Add cards to your cart, tap “Copy order” and paste it into a message to us. We reply with stock and the total.','Sao chép đơn hàng':'Copy order','Giá tham khảo theo TCGplayer Market quy đổi VNĐ, cập nhật mỗi sáng. Shop xác nhận lại giá khi nhận đơn.':'Prices follow TCGplayer Market, converted to VND and updated every morning. We confirm the price when we get your order.','Ẩn bớt bộ lọc':'Fewer filters','Để shop liên hệ':'So the shop can reach you','Ảnh lớn':'Large image'
 };
 var EN_R=[
-[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],[/^Đủ cả bộ/,'Full deck available'],[/^Combo tự chọn \((\d+) x (\d+) lá\)$/,'Pick-your-own combo ($1 x $2 cards)'],[/^Đã đủ (\d+) Combo tự chọn: (\d+) lá chỉ ([\d.,]+ đ), tiết kiệm ([\d.,]+ đ)\.$/,'You have $1 pick-your-own combo: $2 cards for only $3, saving $4.'],[/^Đã thêm (.+) vào danh sách hỏi hàng$/,'Added $1 to stock requests'],[/hỏi (\d+) lá/g,'$1 requested'],[/Còn thiếu (\d+) lá/g,'Missing $1 cards'],
+[/^Thêm (\d+) mã còn hàng vào giỏ$/,'Add $1 in-stock items to cart'],[/^Thêm (\d+) lá còn hàng vào giỏ$/,'Add $1 in-stock cards to cart'],[/^Đủ cả bộ/,'Full deck available'],[/^(\d+) lá mới về$/,'$1 new arrivals'],[/^Mỗi túi: /,'Each bag: '],[/^([\d.,]+) mã còn hàng\. Giá theo TCGplayer, cập nhật mỗi sáng\.$/,'$1 cards in stock. Priced from TCGplayer, updated every morning.'],[/^Combo tự chọn \((\d+) x (\d+) lá\)$/,'Pick-your-own combo ($1 x $2 cards)'],[/^Đã đủ (\d+) Combo tự chọn: (\d+) lá chỉ ([\d.,]+ đ), tiết kiệm ([\d.,]+ đ)\.$/,'You have $1 pick-your-own combo: $2 cards for only $3, saving $4.'],[/^Đã thêm (.+) vào danh sách hỏi hàng$/,'Added $1 to stock requests'],[/hỏi (\d+) lá/g,'$1 requested'],[/Còn thiếu (\d+) lá/g,'Missing $1 cards'],
 [/Giá thu tính theo giá bán tại shop và lượng shop đang có: lá shop đang cần (\d+)%, shop còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, còn (\d+)-(\d+) bản (\d+)%, từ (\d+) bản tạm không thu\. Làm tròn xuống tới ([\d.,]+)đ, áp dụng cho thẻ Near Mint; lá có giá thu dưới ([\d.,]+ đ) không thu lẻ\. Giá chốt sau khi shop xem thẻ\./,'Buy prices depend on our sell price and how many copies we hold: cards we need $1%, $2–$3 copies $4%, $5–$6 copies $7%, $8–$9 copies $10%, from $11 copies we are not buying for now. Rounded down to $12đ, for Near Mint cards; cards with a buy price under $13 are not bought singly. Final price after we inspect the cards.'],
 [/^Khách: \(chưa điền tên\)$/,'Name: (not filled in)'],[/^Khách: /,'Name: '],[/^Liên hệ: \(chưa điền\)$/,'Contact: (not filled in)'],[/^Liên hệ: /,'Contact: '],[/^Ghi chú: /,'Note: '],
 [/^Giá thu dự kiến: /,'Estimated buy price: '],[/\(Theo bảng giá ngày ([\d-]+), thẻ Near Mint\. Shop xem thẻ và xác nhận lại\.\)/,'(Prices as of $1, Near Mint cards. The shop will inspect and confirm.)'],
@@ -634,6 +667,7 @@ var EN_R=[
 [/\(Giá theo bảng ngày ([\d-]+), shop xác nhận lại tồn kho\)/,'(Prices as of $1, the shop will confirm stock)'],
 [/^Combo tự chọn: (\d+) x (\d+) lá = (.+) \(giảm (.+)\)$/,'Pick-your-own combo: $1 x $2 cards = $3 (save $4)'],
 [/(\d[\d.,]*) random playset \((\d+) (\w+) \+ (\d+) (\w+)\), tối đa (\d+) lá\/combo/g,'$1 random playsets ($2 $3 + $4 $5), up to $6 cards per combo'],
+[/(\d[\d.,]*) random playset \((\d+) mỗi domain\), tối đa (\d+) lá\/combo/g,'$1 random playsets ($2 per domain), up to $3 cards per combo'],
 [/(\d[\d.,]*) random playset, mỗi lá tối đa (\d+) bản, tối đa (\d+) lá\/combo/g,'$1 random playsets, up to $2 copies of each card, up to $3 cards per combo'],
 [/(\d+) lá foil khác nhau, lấy ngẫu nhiên từ kho/g,'$1 different foil cards, picked at random from stock'],
 [/(\d+) lá Normal khác nhau, lấy ngẫu nhiên từ kho/g,'$1 different Normal cards, picked at random from stock'],
@@ -709,7 +743,7 @@ function pickCard(){
   const pk=CFG.pick,sm=rows.filter(r=>r.pk&&r.qty>0&&r.img).sort((a,b)=>b.qty-a.qty).slice(0,3);
   if(!pk||sm.length<3)return '';
   const was=pk.n*pk.max_price;
-  return `<article class="card combo" data-card="pick"><div class="pic">${art({combo:1,name:pk.name,sample:sm.map(r=>r.sku)})}<span class="saleb">-${Math.round((1-pk.price/was)*100)}%</span></div><div class="meta"><small>Combo · tự chọn ${pk.n} lá</small><b>${esc(pk.name)} ${pk.n} lá</b><small>Tự chọn ${pk.n} lá ${pk.rarity.join('/')} ${vnd(pk.max_price)} bất kỳ</small></div><div class="buy"><strong><s class="was">${vnd(was)}</s>${vnd(pk.price)}<span>Mỗi ${pk.n} lá</span></strong><span><button type="button" class="plus" data-pickf style="width:auto;padding:0 16px;font-size:15px;font-weight:700">Chọn lá</button></span></div></article>`;
+  return `<article class="card combo" data-card="pick"><div class="pic">${art({combo:1,name:pk.name,sample:sm.map(r=>r.sku)})}</div><div class="meta"><b>${esc(pk.name)} ${pk.n} lá</b><small>Tự chọn ${pk.n} lá ${pk.rarity.join('/')} ${vnd(pk.max_price)} bất kỳ</small></div><div class="buy"><strong><s class="was">${vnd(was)}</s>${vnd(pk.price)}<span>Mỗi ${pk.n} lá</span></strong><span><button type="button" class="plus" data-pickf style="width:auto;padding:0 16px;font-size:15px;font-weight:700">Chọn lá</button></span></div></article>`;
 }
 function comboQuick(sku){
   const r=BY[sku];if(!r)return;
@@ -722,7 +756,7 @@ function comboQuick(sku){
 }
 function comboCard(r){
   const out=r.qty<=0;
-  return `<article class="card combo${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-cz="${esc(r.sku)}" aria-label="Xem chi tiết ${esc(r.name)}">${art(r)}<span class="saleb">-${Math.round((1-r.price/r.was)*100)}%</span></button><div class="meta"><small>Combo · ${esc(r.finish)}</small><b>${esc(r.name)}</b><small>${esc(r.desc)}</small></div><div class="buy"><strong>${priceH(r)}<span>${out?'Tạm hết':r.qty>=30?'Còn nhiều':`Còn ${r.qty} túi`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
+  return `<article class="card combo${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-cz="${esc(r.sku)}" aria-label="Xem chi tiết ${esc(r.name)}">${art(r)}</button><div class="meta"><b>${esc(r.kind==='pair'?r.name.replace(/^Combo 2 domain\s*/,''):r.name)}</b>${r.kind==='pair'||r.kind==='playset'?'':`<small>${esc(r.desc)}</small>`}</div><div class="buy"><strong>${priceH(r)}<span>${out?'Tạm hết':r.qty>=30?'Còn nhiều':`Còn ${r.qty} túi`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
 }
 const priceH=r=>r.was?`<s class="was">${vnd(r.was)}</s>${vnd(r.price)}`:vnd(r.price);
 const saleB=r=>r.was&&r.qty>0?`<span class="saleb">-${Math.round((1-r.price/r.was)*100)}%</span>`:'';
@@ -741,7 +775,7 @@ const TYP=[['Unit','Unit'],['Champion','Champion'],['Spell','Spell'],['Gear','Ge
 const typOk=(r,t)=>{const x=String(r.type);return t==='Unit'?/Unit/.test(x):t==='Champion'?/Champion/.test(x):t==='Spell'?/Spell/.test(x):t==='Gear'?/Gear/.test(x):t==='Signature'?/^Signature/.test(x):x.split(';').includes(t)};
 const REG=['Bandle City','Bilgewater','Demacia','Freljord','Ionia','Ixtal','Mount Targon','Noxus','Piltover','Shadow Isles','Shurima','The Void','Zaun'];
 const BIG=/github\.io$/.test(location.hostname)||location.hostname==='localhost';
-const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8.2 3.7 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.3-1.8 4.5-9.2 9-9.2 9z"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.96173 18.9108C6.01943 16.5913 2 14 2 9.13704C2 4.2741 7.50016 0.825403 12 5.50057C16.4998 0.825403 22 4.2741 22 9.13704C22 14 17.9806 16.5913 15.0383 18.9108C14 19.7293 13 20.4999 12 20.4999C11 20.4999 10 19.7293 8.96173 18.9108Z"/></svg>';
 const PR=[['0-10000','Đến 10k'],['10001-50000','10k – 50k'],['50001-200000','50k – 200k'],['200001-','Trên 200k']];
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const base=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim();
@@ -772,7 +806,7 @@ function ctl(r,big){
 }
 function card(r){
   const out=!r.qty;
-  return `<article class="card${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}">${art(r)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}${out?`<span class="low">${r.held?'Có khách giữ':'Hết hàng'}</span>`:r.qty<=2?`<span class="low">Còn ${r.qty}</span>`:''}${saleB(r)}</button><div class="meta"><small>${esc(r.code)} · ${esc(r.rarity)}${tag(r)}${NEWR[r.sku]!=null&&r.qty?'<span class="newt">Mới</span>':''}</small><b>${esc(r.name)}</b>${favBtn(r)}</div><div class="buy"><strong>${priceH(r)}<span>${out?(r.held?'Có khách đang giữ, có thể mở lại sau 24h':'Giá tham khảo'):`Còn ${r.qty} lá`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
+  return `<article class="card${cart[r.sku]?' on':''}${out?' out':''}" data-card="${esc(r.sku)}"><button type="button" class="pic" data-z="${esc(r.sku)}" aria-label="Xem ${esc(r.name)}">${art(r)}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}${out?`<span class="low">${r.held?'Có khách giữ':'Hết hàng'}</span>`:''}${saleB(r)}</button><div class="meta"><small>${esc(r.code)} · ${esc(r.rarity)}${tag(r)}${NEWR[r.sku]!=null&&r.qty?'<span class="newt">Mới</span>':''}</small><b>${esc(r.name)}</b>${favBtn(r)}</div><div class="buy"><strong>${priceH(r)}<span>${out?(r.held?'Có khách đang giữ, có thể mở lại sau 24h':'Giá tham khảo'):`Còn ${r.qty} lá`}</span></strong><span data-ctl="${esc(r.sku)}">${ctl(r)}</span></div></article>`;
 }
 const favBtn=r=>{const on=fav.includes(r.sku);return `<button type="button" class="fav" data-fav="${esc(r.sku)}" aria-pressed="${on}" aria-label="${on?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}</button>`};
 function rowItem(r){
@@ -837,7 +871,7 @@ function filter(){
   const k={code:r=>r.code,name:r=>r.name,pd:r=>-r.price,pa:r=>r.price,new:r=>NEWR[r.sku]??999,hot:r=>HOTR[r.sku]??999,sale:r=>r.was?r.price/r.was-1:1,many:r=>-r.qty}[so];
   const nm=r=>q&&nmHit(r,q,qt)?0:1;
   view.sort((a,b)=>{const s=(b.qty>0)-(a.qty>0)||nm(a)-nm(b);if(s)return s;const x=k(a),y=k(b);return x>y?1:x<y?-1:(a.code>b.code?1:-1)});
-  page=0;drawAct();fUrl();
+  page=0;drawAct();fUrl();if((F.typ||F.cost||F.tag)&&!$('filters').classList.contains('all'))$('fMore').click();
   $('list').innerHTML=view.length?'<div class="grid" id="grid"></div>':`<div class="empty"><b>Không tìm thấy thẻ nào</b>Thử tên khác hoặc bỏ bớt bộ lọc.${(()=>{const d=q?didYou(q):[];return d.length?`<div class="dym"><span>Có phải bạn muốn tìm:</span>${d.map(n=>`<button type="button" data-dym="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''})()}</div>`;
   const inn=view.filter(r=>r.qty>0).length,out=view.length-inn;
   const tx=q?view.filter(r=>nm(r)).length:0;
@@ -932,7 +966,7 @@ function quick(sku){
   const r=BY[sku];if(!r)return;
   const big=r.il&&BIG?`<img src="img_l/${r.sku.split('-')[0]}.jpg" alt="${esc(r.name)}" width="600" height="838" onerror="this.onerror=null;this.src='${pic(r)}'">`:art(r,r.name);
   const kw=t=>esc(t).replace(/\[([A-Z][A-Z0-9 ]*)\]/g,'<b>$1</b>');
-  $('qBody').innerHTML=`<div class="pic" data-zoom="${esc(r.sku)}" role="button" tabindex="0" aria-label="Phóng to ảnh">${big}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}</div><div><span class="k">${esc(r.code)} · ${esc(r.set)}${tag(r)}</span><h2 id="qName">${esc(r.name)}</h2><dl>${r.cost!=null||r.might!=null?`<dt>Chỉ số</dt><dd>${[r.cost!=null?`${r.cost} năng lượng`:'',r.pw?`${r.pw} power`:'',r.might!=null?`${r.might} Might`:''].filter(Boolean).join(' · ')}</dd>`:''}<dt>Finish</dt><dd>${esc(r.finish)}</dd><dt>Độ hiếm</dt><dd>${esc(r.rarity)}</dd>${r.type?`<dt>Loại</dt><dd>${esc(r.type)}</dd>`:''}${r.domain&&r.domain!=='None'?`<dt>Domain</dt><dd>${esc(r.domain.replace(/;/g,', '))}</dd>`:''}${r.ban?`<dt>Thi đấu</dt><dd>${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}</dd>`:''}${r.tags.length?`<dt>Tag</dt><dd class="qtags">${r.tags.map(t=>`<button type="button" data-tagf="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}<dt>Còn</dt><dd>${r.qty?r.qty+' lá':'Hết hàng'}</dd></dl>${r.text?`${r.tv?`<div class="seg lang" data-s="${esc(r.sku)}" role="group" aria-label="Ngôn ngữ nội dung lá"><button type="button" data-lang="vi" aria-pressed="${LANG==='vi'}">Tiếng Việt</button><button type="button" data-lang="en" aria-pressed="${LANG!=='vi'}">English</button></div>`:''}<p class="ctext" id="ctext" lang="${r.tv&&LANG==='vi'?'vi':'en'}">${kw(r.tv&&LANG==='vi'?r.tv:r.text)}</p>`:''}<div class="price">${priceH(r)}${r.was&&r.qty>0?` <small class="was" style="text-decoration:none">giảm ${Math.round((1-r.price/r.was)*100)}%</small>`:''}</div><div class="addw" data-ctl="${esc(r.sku)}">${ctl(r,1)}</div>${phBox(r)}<div class="qx"><button type="button" class="fav" data-fav="${esc(r.sku)}" data-lbl aria-pressed="${fav.includes(r.sku)}" aria-label="${fav.includes(r.sku)?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}<span>${fav.includes(r.sku)?'Đã thích':'Yêu thích'}</span></button><button type="button" class="share" data-share="${esc(r.sku)}">Sao chép link lá này</button><input class="lnk" id="lnk" readonly aria-label="Link lá này" hidden></div>${others(r)}${related(r)}</div>`;
+  $('qBody').innerHTML=`<div class="pic" data-zoom="${esc(r.sku)}" role="button" tabindex="0" aria-label="Phóng to ảnh">${big}${r.finish==='Foil'?'<span class="foil">Foil</span>':''}</div><div><span class="k">${esc(r.code)} · ${esc(r.set)}${tag(r)}</span><h2 id="qName">${esc(r.name)}</h2><dl>${r.cost!=null||r.might!=null?`<dt>Chỉ số</dt><dd>${[r.cost!=null?`${r.cost} năng lượng`:'',r.pw?`${r.pw} power`:'',r.might!=null?`${r.might} Might`:''].filter(Boolean).join(' · ')}</dd>`:''}<dt>Finish</dt><dd>${esc(r.finish)}</dd><dt>Độ hiếm</dt><dd>${esc(r.rarity)}</dd>${r.type?`<dt>Loại</dt><dd>${esc(r.type)}</dd>`:''}${r.domain&&r.domain!=='None'?`<dt>Domain</dt><dd>${esc(r.domain.replace(/;/g,', '))}</dd>`:''}${r.ban?`<dt>Thi đấu</dt><dd>${r.ban==='std'?'Bị cấm trong Standard và 2v2':'Bị cấm trong 2v2'}</dd>`:''}${r.tags.length?`<dt>Tag</dt><dd class="qtags">${r.tags.map(t=>`<button type="button" data-tagf="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}</dl>${r.text?`${r.tv?`<div class="seg lang" data-s="${esc(r.sku)}" role="group" aria-label="Ngôn ngữ nội dung lá"><button type="button" data-lang="vi" aria-pressed="${LANG==='vi'}">Tiếng Việt</button><button type="button" data-lang="en" aria-pressed="${LANG!=='vi'}">English</button></div>`:''}<p class="ctext" id="ctext" lang="${r.tv&&LANG==='vi'?'vi':'en'}">${kw(r.tv&&LANG==='vi'?r.tv:r.text)}</p>`:''}<div class="price">${priceH(r)}${r.was&&r.qty>0?` <small class="was" style="text-decoration:none">giảm ${Math.round((1-r.price/r.was)*100)}%</small>`:''}<small class="qleft">${r.qty?`Còn ${r.qty} lá`:'Hết hàng'}</small></div><div class="addw" data-ctl="${esc(r.sku)}">${ctl(r,1)}</div>${phBox(r)}<div class="qx"><button type="button" class="fav" data-fav="${esc(r.sku)}" data-lbl aria-pressed="${fav.includes(r.sku)}" aria-label="${fav.includes(r.sku)?'Bỏ yêu thích':'Yêu thích'} ${esc(r.name)}">${HEART}<span>${fav.includes(r.sku)?'Đã thích':'Yêu thích'}</span></button><button type="button" class="share" data-share="${esc(r.sku)}">Sao chép link lá này</button><input class="lnk" id="lnk" readonly aria-label="Link lá này" hidden></div>${others(r)}${related(r)}</div>`;
   $('quick').scrollTop=0;cur=sku;qnav();
   seen=[sku,...seen.filter(x=>x!==sku)].slice(0,12);store.set('rb_shop_seen',seen);drawSeen();
   if(location.hash!=='#c-'+sku)try{location.replace('#c-'+sku)}catch(e){}
@@ -1154,6 +1188,9 @@ document.addEventListener('click',e=>{
   const ro=t.closest('[data-reorder]');if(ro){const h=HIST[Number(ro.dataset.reorder)];if(h){const [n,miss]=addItems(h.items);drawBag();toast(`Đã thêm lại ${n} mã vào giỏ${miss?`, ${miss} mã đã hết hoặc không đủ`:''}`)}return}
   const dy=t.closest('[data-dym]');if(dy){$('q').value=dy.dataset.dym;filter();return}
   const uf=t.closest('[data-unf]');if(uf){unf(uf.dataset.unf);return}
+  if(t.id==='newGo'){$('sort').value='new';$('sort').dispatchEvent(new Event('change',{bubbles:true}));$('all').scrollIntoView();return}
+  if(t.id==='fMore'){const o=$('filters').classList.toggle('all');t.setAttribute('aria-expanded',o);t.textContent=o?'Ẩn bớt bộ lọc':'Thêm bộ lọc';return}
+  if(t.closest('#heroGo,#endGo')&&!F.only)$('onlyIn').click();
   if(t.closest('#fTog')){const o=$('filters').classList.toggle('fold');$('fTog').setAttribute('aria-expanded',!o);return}
   if(t.closest('#onlyIn')){F.only=!F.only;$('onlyIn').setAttribute('aria-pressed',F.only);filter();return}
   if(t.closest('#pkIn')){F.pk=!F.pk;$('pkIn').setAttribute('aria-pressed',F.pk);filter();return}
@@ -1190,7 +1227,8 @@ $('qprev').addEventListener('click',()=>qstep(-1));$('qnext').addEventListener('
 document.addEventListener('keydown',e=>{if(!$('quick').open||!cur||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'){qstep(-1);e.preventDefault()}if(e.key==='ArrowRight'){qstep(1);e.preventDefault()}});
 {let x0=null;$('quick').addEventListener('touchstart',e=>{x0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
  $('quick').addEventListener('touchend',e=>{if(!x0||!cur)return;const t=e.changedTouches[0],dx=t.clientX-x0[0],dy=t.clientY-x0[1];x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))qstep(dx<0?1:-1)},{passive:true})}
-addEventListener('scroll',()=>$('totop').classList.toggle('on',scrollY>1400),{passive:true});
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;$('totop').classList.toggle('on',y>1400&&y<ly-4);if(Math.abs(y-ly)>4)ly=y},{passive:true})}
+if('IntersectionObserver'in window){new IntersectionObserver(([e])=>document.querySelector('.bar').classList.toggle('hdr',e.isIntersecting)).observe(document.querySelector('.top nav'))}
 $('totop').addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('q').focus();$('q').scrollIntoView({block:'nearest'})}});
 $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=Number(b.dataset.pg);draw();$('all').scrollIntoView({block:'start'})});
@@ -1222,6 +1260,8 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   const cl=Object.values(BY).filter(r=>r.combo&&r.qty>0&&r.kind!=='pair'),pl=Object.values(BY).filter(r=>r.combo&&r.qty>0&&r.kind==='pair');
   $('comboL').innerHTML=pickCard()+cl.map(comboCard).join('');$('comboS').hidden=!$('comboL').innerHTML;
   $('pairL').innerHTML=pl.map(comboCard).join('');$('pairS').hidden=!pl.length;
+  {const dn=cl.filter(r=>r.kind==='playset');if(dn.length>1&&dn.every(r=>r.desc===dn[0].desc))$('comboN').textContent='Domain combo: '+dn[0].desc+'.';
+   if(pl[0])$('pairN').textContent='Mỗi túi: '+pl[0].desc.replace(/\(\s*7 [^)]*\)/,'(7 mỗi domain)')+'.'}
   for(const [s,q] of Object.entries(cart)){if(!BY[s]||!BY[s].qty)delete cart[s];else if(q>BY[s].qty)cart[s]=BY[s].qty}store.set('rb_shop_cart',cart);
   ask=asks();store.set('rb_shop_ask',ask);for(const s in more)if(!ask.includes(s))delete more[s];store.set('rb_shop_more',more);
   const uniq=k=>[...new Set(rows.map(r=>r[k]))];
@@ -1230,6 +1270,7 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   chips($('prs'),PR,'pr','Mọi giá');
   chips($('typs'),TYP.filter(([v])=>rows.some(r=>typOk(r,v))),'typ','Mọi loại');
   chips($('costs'),[...'0123456'].map(v=>[v,v]).concat([['7','7+']]),'cost','Mọi chi phí');
+  {const n=rows.filter(r=>r.qty>0).length;if(n)$('heroP').textContent=`${n.toLocaleString(UI==='en'?'en-US':'vi-VN')} mã còn hàng. Giá theo TCGplayer, cập nhật mỗi sáng.`}
   {const champs=new Set(rows.filter(r=>/Champion|Legend/.test(r.type)).map(r=>r.base.split(',')[0].trim()));
    const all=[...new Set(rows.flatMap(r=>r.tags))].sort((a,b)=>a.localeCompare(b));
    const grp=(lbl,l)=>l.length?`<optgroup label="${lbl}">${l.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</optgroup>`:'';
@@ -1263,16 +1304,52 @@ Promise.all([fetch('stock.json').then(r=>r.json()),fetch('info.json').then(r=>r.
   (d.new||[]).forEach((s,i)=>NEWR[s]=i);
   for(const r of rows)if(/Legend/.test(r.type))CHS.add(r.base.split(',')[0].trim());
   const nw=(d.new||[]).map(s=>BY[s]).filter(r=>r&&r.qty>0);
-  $('newL').innerHTML=nw.map(card).join('');$('newS').hidden=nw.length<4;
+  {const b=$('newGo');if(b&&nw.length){b.textContent=`${nw.length} lá mới về`;b.hidden=false}}
   const sd=(d.sold||[]).filter(x=>BY[x.sku]);
   $('soldL').innerHTML=sd.map(x=>{const r=BY[x.sku];return `<button type="button" data-z="${esc(r.sku)}">${th(r)}<b>${esc(r.name)}</b><small>${esc(r.finish)} · vừa bán ${x.qty} lá</small></button>`}).join('');
   $('soldS').hidden=!sd.length;
   if(fLoad()){syncF();if(location.search.match(/[?&](q|set|rar|fin|dom|pr|typ|cost|tag|only|pk)=/)&&!location.hash)setTimeout(()=>$('all').scrollIntoView({block:'start'}),50)}
   badge();filter();drawSeen();route();
+  requestAnimationFrame(()=>document.dispatchEvent(new Event('hv:ready')));
   fetch('vi.json').then(r=>r.ok?r.json():{}).then(vi=>{VI=vi||{};for(const r of rows){r.tv=VI[r.sku.split('-')[0]]||'';r.tn=norm(r.text+' '+r.tv)}if($('q').value.trim())filter();if(cur&&$('quick').open)quick(cur)}).catch(()=>{});
   fetch('ph.json').then(r=>r.ok?r.json():null).then(x=>{PH=x;if(cur&&$('quick').open)quick(cur)}).catch(()=>{});
 }).catch(()=>{$('cnt').textContent='Không tải được danh sách thẻ. Bạn thử tải lại trang.'});
 }
+</script>
+<script>
+/* Chuyển động: GSAP + ScrollTrigger, cuộn mượt bằng Lenis (chỉ chuột/trackpad).
+   Không có thư viện hoặc bật giảm chuyển động: trang hiện ngay trạng thái cuối, không ẩn gì. */
+document.addEventListener('hv:ready',()=>{
+  const g=window.gsap,ST=window.ScrollTrigger,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+  const fan=document.getElementById('fan');
+  // Ánh foil theo con trỏ trên lá bài đầu trang (chỉ thêm, rời chuột là về như cũ)
+  if(fine&&!reduce&&fan){let raf=0;
+    fan.addEventListener('pointermove',e=>{const b=e.target.closest('button');if(!b)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');fan.querySelectorAll('.holo').forEach(x=>x!==b&&x.classList.remove('holo'));b.classList.add('holo')})});
+    const off=()=>{cancelAnimationFrame(raf);fan.querySelectorAll('.holo').forEach(x=>x.classList.remove('holo'))};fan.addEventListener('pointerleave',off);addEventListener('blur',off);document.addEventListener('visibilitychange',off)}
+  if(!g||!ST||reduce)return;
+  g.registerPlugin(ST);
+  // Lenis: một bộ cuộn mượt duy nhất, nối với ScrollTrigger, dừng khi mở hộp thoại
+  let lenis=null;
+  if(fine&&window.Lenis){lenis=new Lenis({lerp:.12,wheelMultiplier:1,anchors:false});lenis.on('scroll',ST.update);
+    g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0);
+    new MutationObserver(()=>{document.querySelector('dialog[open]')?lenis.stop():lenis.start()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+    addEventListener('load',()=>{lenis.resize();ST.refresh()});document.fonts&&document.fonts.ready.then(()=>ST.refresh());window.HV_LENIS=lenis}
+  // Tách chữ tiêu đề thành từ; tên đầy đủ giữ ở aria-label, các từ ẩn với trình đọc màn hình
+  const split=h=>{if(h.dataset.sp||h.querySelector('*'))return [];const t=h.textContent.trim();if(!t)return [];h.dataset.sp=1;h.setAttribute('aria-label',t);
+    h.innerHTML=t.split(/\s+/).map(w=>`<span class="w" aria-hidden="true" style="display:inline-block">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}</span>`).join(' ');return [...h.querySelectorAll('.w')]};
+  // Mở màn: chia ba lá bài từ giữa ra, tiêu đề lên theo từng từ. Nút và menu không bị ẩn.
+  const h1=document.querySelector('.hero h1'),tl=g.timeline({defaults:{ease:'power3.out'}});
+  const hw=h1?split(h1):[];if(hw.length)tl.from(hw,{yPercent:60,opacity:0,duration:.55,stagger:.07},0);
+  const fb=fan?[...fan.querySelectorAll('button')]:[];
+  fb.forEach((bt,i)=>{const x=bt.style.getPropertyValue('--x')||'0%',r=bt.style.getPropertyValue('--r')||'0deg';
+    tl.fromTo(bt,{'--x':'0%','--r':'0deg',y:-24,opacity:0},{'--x':x,'--r':r,y:0,opacity:1,duration:.9,ease:'back.out(1.4)',clearProps:'opacity,transform',onComplete:()=>{bt.style.setProperty('--x',x);bt.style.setProperty('--r',r)}},.1+i*.08)});
+  // Từng phần: tiêu đề lên theo từ, các ô trong dải ngang lần lượt hiện (một lần)
+  document.querySelectorAll('main section:not([hidden]) .sh h2, #howS h2').forEach(h=>{const w=split(h);if(!w.length)return;
+    g.from(w,{yPercent:70,opacity:0,duration:.5,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+  document.querySelectorAll('main section:not([hidden]) .strip, #soldL').forEach(st=>{const it=[...st.children].slice(0,6);if(!it.length)return;
+    g.from(it,{y:28,opacity:0,duration:.6,stagger:.06,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:st,start:'top 90%',once:true}})});
+  const how=document.querySelector('#howS');if(how)g.from(how.querySelectorAll('p,.cta'),{y:18,opacity:0,duration:.5,stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:how,start:'top 85%',once:true}});
+});
 </script>
 </body>
 </html>
